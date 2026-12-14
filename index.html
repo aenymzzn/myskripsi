@@ -1,0 +1,3194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Fiqiher Journey — Peta Jalan Skripsi R&D ADDIE (Target Lulus Mei)</title>
+
+  <!-- PWA & Mobile App Meta Tags -->
+  <meta name="theme-color" content="#2E4437" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Fiqiher Journey" />
+  <meta name="application-name" content="Fiqiher Journey" />
+  <meta name="description" content="Fiqiher Journey: Peta Jalan Skripsi R&D Model ADDIE — Target Lulus Maksimal Mei." />
+
+  <!-- Embedded SVG App Icon & Manifest via Script -->
+  <link id="pwa-apple-icon" rel="apple-touch-icon" href="" />
+  <link id="pwa-favicon" rel="icon" type="image/svg+xml" href="" />
+  <link id="pwa-manifest" rel="manifest" href="" />
+
+  <!-- High-Legibility Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            ink: {
+              900: '#0F172A',
+              800: '#1E293B',
+              700: '#334155',
+              600: '#475569',
+            },
+            cream: {
+              50: '#FDFCF9',
+              100: '#F8F6F0',
+              200: '#EFECE2',
+              300: '#E2DDD0',
+            },
+            sage: {
+              50: '#F3F7F4',
+              100: '#E3ECE5',
+              200: '#C7D9CC',
+              300: '#A3C0AC',
+              400: '#7EA38A',
+              500: '#5C856B',
+              600: '#476A54',
+              700: '#395544',
+              800: '#2E4437',
+              900: '#213329',
+            },
+            gold: {
+              50: '#FBF8F1',
+              100: '#F5EEDB',
+              200: '#EADAB4',
+              300: '#DEC285',
+              400: '#D1A856',
+              500: '#C29238',
+              600: '#9A6E22',
+            }
+          },
+          boxShadow: {
+            'soft': '0 4px 20px -2px rgba(15, 23, 42, 0.06)',
+            'card': '0 2px 10px -1px rgba(15, 23, 42, 0.04)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      font-size: 16px;
+    }
+
+    body {
+      background-color: #F8F6F0;
+      color: #0F172A;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      letter-spacing: -0.015em;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8F6F0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C7D9CC;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7EA38A;
+    }
+
+    /* High-Visibility Custom Checkbox */
+    .task-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      border: 2px solid #7EA38A;
+      border-radius: 8px;
+      background-color: #FFFFFF;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+      flex-shrink: 0;
+    }
+    .task-checkbox:hover {
+      border-color: #476A54;
+      background-color: #F3F7F4;
+    }
+    .task-checkbox:checked {
+      background-color: #476A54;
+      border-color: #476A54;
+    }
+    .task-checkbox:checked::after {
+      content: '';
+      width: 6px;
+      height: 12px;
+      border: solid white;
+      border-width: 0 2.5px 2.5px 0;
+      transform: rotate(45deg);
+      margin-bottom: 2px;
+    }
+
+    /* Smooth Tab Transition */
+    .tab-panel {
+      animation: fadeIn 0.24s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Subtle Pattern Overlay */
+    .hero-pattern {
+      background-image: radial-gradient(rgba(194, 146, 56, 0.12) 1px, transparent 1px),
+                        radial-gradient(rgba(92, 133, 107, 0.08) 1px, #FDFCF9 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-sage-200 selection:text-ink-900">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ========================================================= -->
+  <!-- COMPACT WIDGET MODE VIEW (?widget=1)                      -->
+  <!-- ========================================================= -->
+  <div id="widget-mode-container" class="hidden max-w-md w-full mx-auto p-4 space-y-4">
+    <div class="rounded-3xl bg-sage-900 text-cream-50 p-5 shadow-lg border border-sage-700 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl bg-sage-700 flex items-center justify-center border border-gold-400/40">
+            <i data-lucide="compass" class="w-4 h-4 text-gold-300"></i>
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-sm text-white block leading-tight">Fiqiher Journey</span>
+            <span class="text-[11px] text-sage-200">Widget Target Lulus Mei</span>
+          </div>
+        </div>
+        <button onclick="exitWidgetMode()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-sage-800 hover:bg-sage-700 text-gold-200 border border-sage-600 cursor-pointer">
+          Buka Penuh
+        </button>
+      </div>
+
+      <!-- Widget Countdown -->
+      <div class="grid grid-cols-4 gap-2 text-center">
+        <div class="bg-sage-950/80 rounded-xl py-2.5 px-1 border border-sage-700/70">
+          <div id="w-cd-days" class="font-mono text-xl font-bold text-gold-300 tabular-nums">000</div>
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-sage-300">Hari</div>
+        </div>
+        <div class="bg-sage-950/80 rounded-xl py-2.5 px-1 border border-sage-700/70">
+          <div id="w-cd-hours" class="font-mono text-xl font-bold text-white tabular-nums">00</div>
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-sage-300">Jam</div>
+        </div>
+        <div class="bg-sage-950/80 rounded-xl py-2.5 px-1 border border-sage-700/70">
+          <div id="w-cd-mins" class="font-mono text-xl font-bold text-white tabular-nums">00</div>
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-sage-300">Menit</div>
+        </div>
+        <div class="bg-sage-950/80 rounded-xl py-2.5 px-1 border border-sage-700/70">
+          <div id="w-cd-secs" class="font-mono text-xl font-bold text-sage-200 tabular-nums">00</div>
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-sage-300">Detik</div>
+        </div>
+      </div>
+
+      <!-- Widget Progress -->
+      <div class="space-y-1.5">
+        <div class="flex justify-between text-xs font-semibold">
+          <span class="text-sage-200">Progres Skripsi</span>
+          <span id="w-overall-text" class="font-mono text-gold-300">0% (0/25)</span>
+        </div>
+        <div class="w-full h-2.5 bg-sage-950 rounded-full overflow-hidden">
+          <div id="w-overall-bar" class="h-full bg-gradient-to-r from-sage-400 to-gold-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Widget Active Checklist -->
+    <div class="bg-white rounded-3xl p-4 border border-sage-200 shadow-card space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-sm text-ink-900">Checklist Prioritas Aktif</h3>
+        <span id="w-month-label" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-sage-100 text-sage-800">Desember</span>
+      </div>
+      <div id="widget-checklist-items" class="space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- FULL APPLICATION VIEW                                     -->
+  <!-- ========================================================= -->
+  <div id="full-app-container" class="flex-1 flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-cream-50/95 backdrop-blur-md border-b border-sage-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-sage-700 text-cream-50 flex items-center justify-center shadow-sm border border-gold-300/50 shrink-0">
+            <i data-lucide="compass" class="w-5 h-5 text-gold-200"></i>
+          </div>
+          <div class="truncate">
+            <span class="font-display font-extrabold text-lg sm:text-xl text-ink-900 tracking-tight block leading-none truncate">
+              Fiqiher <span class="text-gold-600">Journey</span>
+            </span>
+            <span class="text-xs font-medium text-ink-600 block truncate mt-0.5">
+              Peta Jalan Skripsi R&D ADDIE — Target Lulus Maksimal Mei
+            </span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button onclick="openPwaGuideModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-gold-100 hover:bg-gold-200 text-ink-900 border border-gold-300 transition cursor-pointer" title="Pasang ke HP & Widget">
+            <i data-lucide="smartphone" class="w-4 h-4 text-gold-600"></i>
+            <span class="hidden sm:inline">Pasang di HP</span>
+          </button>
+          <button onclick="openExportModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-sage-700 hover:bg-sage-800 text-white transition shadow-xs cursor-pointer" title="Ekspor Laporan Progres Bimbingan">
+            <i data-lucide="file-text" class="w-4 h-4 text-gold-200"></i>
+            <span class="hidden md:inline">Laporan Bimbingan</span>
+          </button>
+          <button onclick="backupDataJSON()" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-sage-50 text-ink-800 border border-sage-200 transition shadow-xs cursor-pointer" title="Backup Data (.json)">
+            <i data-lucide="download-cloud" class="w-4 h-4 text-sage-700"></i>
+            <span class="hidden lg:inline">Backup</span>
+          </button>
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-sage-50 text-ink-800 border border-sage-200 transition shadow-xs cursor-pointer" title="Restore Data (.json)">
+            <i data-lucide="upload-cloud" class="w-4 h-4 text-gold-600"></i>
+            <span class="hidden lg:inline">Restore</span>
+            <input type="file" id="restore-file-input" accept=".json" onchange="restoreDataJSON(event)" class="hidden" />
+          </label>
+          <button onclick="openResetModal()" class="inline-flex items-center gap-1.5 p-2 rounded-xl text-xs font-medium bg-white hover:bg-red-50 text-ink-600 hover:text-red-600 border border-sage-200 transition cursor-pointer" title="Reset Data ke Awal">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+      <!-- 1. Hero Header & Identitas Penelitian -->
+      <section class="hero-pattern rounded-3xl bg-cream-50 border border-sage-200 shadow-soft p-5 sm:p-8 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-44 h-44 bg-gold-200/20 rounded-full blur-3xl -mr-10 -mt-10 pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-48 h-48 bg-sage-200/25 rounded-full blur-3xl -ml-12 -mb-12 pointer-events-none"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Left Info -->
+          <div class="lg:col-span-7 space-y-3.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-sage-100 text-sage-900 border border-sage-300">
+                <i data-lucide="layers" class="w-3.5 h-3.5 text-sage-700"></i>
+                R&D Model ADDIE
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-gold-100 text-gold-600 border border-gold-300">
+                <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                Target Lulus: Maksimal Mei 2027 (5,5 Bulan)
+              </span>
+            </div>
+
+            <h1 class="font-display text-xl sm:text-2xl md:text-[26px] font-extrabold text-ink-900 leading-snug">
+              “Pengembangan Aplikasi Web <span class="text-sage-700 underline decoration-gold-400 decoration-2 underline-offset-4">Fiqiher</span> Berbasis Gamifikasi sebagai Media Pembelajaran Fiqih Haid, Nifas, dan Istihadhah Menurut Madzhab Syafi’i bagi Mahasiswa Pendidikan Agama Islam”
+            </h1>
+
+            <p class="text-sm sm:text-[15px] text-ink-700 leading-relaxed max-w-2xl">
+              Rujukan utama: <strong class="text-ink-900 font-semibold">Safinatun Najah</strong> & <strong class="text-ink-900 font-semibold">Fathul Qarib</strong>. Pantau setiap tahapan mingguan, kejar target 10 hari per bab, dan wujudkan sidang Munaqasyah tepat waktu di bulan Mei.
+            </p>
+          </div>
+
+          <!-- Right Stats & Countdown -->
+          <div class="lg:col-span-5 space-y-3.5">
+            <!-- Countdown Box -->
+            <div class="rounded-2xl bg-sage-900 text-cream-50 p-4 sm:p-5 shadow-md border border-sage-700">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-semibold text-sage-100 flex items-center gap-1.5">
+                  <i data-lucide="hourglass" class="w-3.5 h-3.5 text-gold-300"></i>
+                  Target Sidang (28 Mei 2027)
+                </span>
+                <span id="current-date-badge" class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-sage-800 text-gold-200 font-semibold border border-sage-700"></span>
+              </div>
+
+              <div class="grid grid-cols-4 gap-2 text-center" id="countdown-grid">
+                <div class="bg-sage-950/75 rounded-xl py-2.5 px-1 border border-sage-700/70">
+                  <div id="cd-days" class="font-mono text-xl sm:text-2xl font-bold text-gold-300 tabular-nums">000</div>
+                  <div class="text-[11px] font-semibold uppercase tracking-wider text-sage-200 mt-0.5">Hari</div>
+                </div>
+                <div class="bg-sage-950/75 rounded-xl py-2.5 px-1 border border-sage-700/70">
+                  <div id="cd-hours" class="font-mono text-xl sm:text-2xl font-bold text-white tabular-nums">00</div>
+                  <div class="text-[11px] font-semibold uppercase tracking-wider text-sage-200 mt-0.5">Jam</div>
+                </div>
+                <div class="bg-sage-950/75 rounded-xl py-2.5 px-1 border border-sage-700/70">
+                  <div id="cd-mins" class="font-mono text-xl sm:text-2xl font-bold text-white tabular-nums">00</div>
+                  <div class="text-[11px] font-semibold uppercase tracking-wider text-sage-200 mt-0.5">Menit</div>
+                </div>
+                <div class="bg-sage-950/75 rounded-xl py-2.5 px-1 border border-sage-700/70">
+                  <div id="cd-secs" class="font-mono text-xl sm:text-2xl font-bold text-sage-200 tabular-nums">00</div>
+                  <div class="text-[11px] font-semibold uppercase tracking-wider text-sage-200 mt-0.5">Detik</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Overall Progress Box -->
+            <div class="rounded-2xl bg-white p-4 border border-sage-200 shadow-xs">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs sm:text-sm font-bold text-ink-800">Progres Keseluruhan Skripsi</span>
+                <div class="flex items-baseline gap-2">
+                  <span id="overall-count" class="font-mono text-xs text-ink-600 font-semibold">0/25 Tugas</span>
+                  <span id="overall-percent" class="font-mono text-base font-bold text-sage-700">0%</span>
+                </div>
+              </div>
+              <div class="w-full h-3 bg-cream-200 rounded-full overflow-hidden p-0.5 border border-sage-200">
+                <div id="overall-bar" class="h-full bg-gradient-to-r from-sage-600 via-sage-500 to-gold-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <p id="motivation-quote" class="text-xs text-ink-700 mt-2.5 leading-relaxed">
+                “Langkah kecil yang konsisten setiap minggu akan mengantarkanmu pada gelar sarjana di bulan Mei.”
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1B. Banner Smart Reminder & Fokus Minggu Ini -->
+      <section class="rounded-3xl bg-gradient-to-r from-sage-900 via-sage-800 to-sage-900 text-cream-50 p-5 sm:p-6 shadow-soft border border-sage-700 relative overflow-hidden">
+        <div class="absolute right-0 top-0 w-64 h-64 bg-gold-400/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <!-- Fokus Minggu Aktif -->
+          <div class="lg:col-span-7 space-y-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-gold-500/20 text-gold-200 border border-gold-400/30">
+                <i data-lucide="bell-ring" class="w-3.5 h-3.5 text-gold-300"></i>
+                Fokus Minggu Ini
+              </span>
+              <span id="active-focus-badge" class="text-xs font-semibold text-sage-100">Bulan 1 • Minggu 3 (15–21 Desember)</span>
+            </div>
+            <h2 id="active-focus-title" class="font-display text-lg sm:text-xl font-extrabold text-white leading-snug">
+              Akselerasi Bab I & Hosting Awal GitHub Pages Fiqiher
+            </h2>
+            <p id="active-focus-desc" class="text-xs sm:text-sm text-sage-100 leading-relaxed">
+              Target prioritas minggu ini: Ajukan judul final & kunci 4 batasan masalah, susun draf Bab I, dan unggah file index.html Fiqiher ke GitHub Pages.
+            </p>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button onclick="exportICS()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-gold-400 hover:bg-gold-300 text-ink-900 transition shadow-sm cursor-pointer">
+                <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                <span>Ekspor Jadwal ke Kalender (.ics)</span>
+              </button>
+              <button onclick="openReminderSyncModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-sage-700 hover:bg-sage-600 text-white border border-sage-500 transition cursor-pointer">
+                <i data-lucide="list-checks" class="w-4 h-4 text-gold-300"></i>
+                <span>Salin 15 Pengingat</span>
+              </button>
+              <button onclick="enterWidgetMode()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-sage-950/60 hover:bg-sage-950 text-gold-200 border border-sage-600 transition cursor-pointer">
+                <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                <span>Pratinjau Mode Widget</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Pengaturan Alarm Harian Browser -->
+          <div class="lg:col-span-5 bg-sage-950/70 rounded-2xl p-4 border border-sage-700 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-gold-200 flex items-center gap-1.5">
+                <i data-lucide="alarm-clock" class="w-4 h-4 text-gold-300"></i>
+                Alarm Pengingat Harian
+              </span>
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" id="daily-alarm-toggle" onchange="toggleDailyAlarm()" class="sr-only peer" />
+                <div class="w-9 h-5 bg-sage-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all relative peer-checked:bg-gold-500"></div>
+                <span id="daily-alarm-status" class="text-xs font-semibold text-sage-200">Nonaktif</span>
+              </label>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <input type="time" id="daily-alarm-time" value="08:00" onchange="saveAlarmSettings()" class="font-mono px-3 py-2 rounded-xl text-xs font-bold bg-sage-900 border border-sage-600 text-white focus:outline-none focus:border-gold-400" />
+              <button onclick="testBrowserReminder()" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-sage-800 hover:bg-sage-700 text-gold-200 border border-sage-600 transition cursor-pointer">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                <span>Tes Notifikasi & Audio</span>
+              </button>
+            </div>
+
+            <p class="text-xs text-sage-200 leading-relaxed">
+              Ekspor file <strong class="text-gold-200">.ics</strong> untuk memasukkan seluruh 15 tenggat skripsi langsung ke kalender & widget HP-mu.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Main Tab Navigation -->
+      <nav class="bg-white p-1.5 rounded-2xl border border-sage-200 shadow-xs overflow-x-auto">
+        <div class="flex items-center gap-1.5 min-w-max">
+          <button onclick="switchTab('roadmap')" id="tab-btn-roadmap" class="tab-btn inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-sage-700 text-white shadow-xs">
+            <i data-lucide="map" class="w-4 h-4"></i>
+            <span>Peta Jalan & Checklist</span>
+          </button>
+          <button onclick="switchTab('sprint')" id="tab-btn-sprint" class="tab-btn inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer text-ink-700 hover:bg-sage-50">
+            <i data-lucide="zap" class="w-4 h-4"></i>
+            <span>Sprint 10 Hari</span>
+          </button>
+          <button onclick="switchTab('calculator')" id="tab-btn-calculator" class="tab-btn inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer text-ink-700 hover:bg-sage-50">
+            <i data-lucide="calculator" class="w-4 h-4"></i>
+            <span>Kalkulator Bab IV</span>
+          </button>
+          <button onclick="switchTab('bimbingan')" id="tab-btn-bimbingan" class="tab-btn inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer text-ink-700 hover:bg-sage-50">
+            <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+            <span>Log Bimbingan</span>
+          </button>
+          <button onclick="switchTab('vault')" id="tab-btn-vault" class="tab-btn inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer text-ink-700 hover:bg-sage-50">
+            <i data-lucide="folder-key" class="w-4 h-4"></i>
+            <span>Brankas & Demo Sidang</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- ========================================================= -->
+      <!-- TAB 1: PETA JALAN ADDIE & CHECKLIST MINGGUAN INTERAKTIF   -->
+      <!-- ========================================================= -->
+      <section id="panel-roadmap" class="tab-panel space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display text-xl font-extrabold text-ink-900">Ringkasan Peta Jalan Percepatan (5,5 Bulan Terukur)</h2>
+            <p class="text-sm text-ink-600">Klik kartu bulan untuk memfilter checklist mingguan di bawahnya.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-xl bg-gold-50 text-gold-600 border border-gold-300 self-start sm:self-auto">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            Produk Fiqiher Siap Rilis Sejak Desember
+          </span>
+        </div>
+
+        <!-- 6-Month ADDIE Grid -->
+        <div id="roadmap-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          <!-- Rendered dynamically by JS -->
+        </div>
+
+        <!-- Divider & Checklist Mingguan Interaktif -->
+        <div id="checklist-anchor" class="pt-5 border-t border-sage-200 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="font-display text-xl font-extrabold text-ink-900">Checklist Mingguan & Tenggat R&D ADDIE</h2>
+              <p class="text-sm text-ink-600">Centang tugas yang selesai, tambahkan catatan revisi, atau buat tugas kustom baru.</p>
+            </div>
+          </div>
+
+          <!-- Filter & Add Task Bar -->
+          <div class="bg-white p-4 rounded-2xl border border-sage-200 shadow-card space-y-3">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <!-- Month Filter Pills -->
+              <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0" id="month-filter-bar">
+                <!-- Rendered dynamically -->
+              </div>
+
+              <!-- Status Filter & Add Button -->
+              <div class="flex items-center gap-2 shrink-0">
+                <select id="status-filter" onchange="renderChecklist()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-cream-50 border border-sage-300 text-ink-900 focus:outline-none focus:border-sage-600 cursor-pointer">
+                  <option value="all">Semua Status</option>
+                  <option value="pending">Belum Selesai</option>
+                  <option value="completed">Sudah Selesai</option>
+                </select>
+                <button onclick="openAddTaskModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-sage-700 hover:bg-sage-800 text-white transition shadow-xs cursor-pointer">
+                  <i data-lucide="plus" class="w-4 h-4"></i>
+                  <span>Tambah Tugas</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Checklist Container -->
+          <div id="checklist-container" class="space-y-5">
+            <!-- Rendered dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- Summary Table View (Responsive) -->
+        <div class="bg-white rounded-2xl border border-sage-200 shadow-card overflow-hidden">
+          <div class="px-5 py-3.5 bg-sage-50 border-b border-sage-200 flex items-center justify-between">
+            <h3 class="text-sm font-bold text-ink-900 flex items-center gap-2">
+              <i data-lucide="table" class="w-4 h-4 text-sage-700"></i>
+              Matriks Sinkronisasi Skripsi & Produk Fiqiher
+            </h3>
+            <span class="font-mono text-xs font-semibold text-ink-600">Des 2026 – Mei 2027</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-cream-100 text-ink-800 border-b border-sage-200">
+                  <th class="py-3 px-4 font-bold">Bulan</th>
+                  <th class="py-3 px-4 font-bold">Fase ADDIE</th>
+                  <th class="py-3 px-4 font-bold">Target Utama Skripsi</th>
+                  <th class="py-3 px-4 font-bold">Status Produk Aplikasi (Fiqiher)</th>
+                  <th class="py-3 px-4 font-bold text-right">Progres</th>
+                </tr>
+              </thead>
+              <tbody id="roadmap-table-body" class="divide-y divide-sage-100">
+                <!-- Rendered dynamically by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 2: ATURAN EMAS & SPRINT TIMER 10 HARI PER BAB         -->
+      <!-- ========================================================= -->
+      <section id="panel-sprint" class="tab-panel hidden space-y-6">
+        <!-- 3 Golden Rules -->
+        <div class="space-y-3">
+          <div>
+            <h2 class="font-display text-xl font-extrabold text-ink-900">3 Aturan Emas Percepatan Target Mei</h2>
+            <p class="text-sm text-ink-600">Prinsip eksekusi disiplin agar naskah skripsi selesai tanpa hambatan.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Rule 1 -->
+            <div class="bg-white rounded-2xl p-5 border border-sage-200 shadow-card">
+              <div class="w-10 h-10 rounded-xl bg-sage-100 text-sage-800 flex items-center justify-center font-display font-extrabold text-lg mb-3 border border-sage-300">
+                1
+              </div>
+              <h3 class="font-bold text-ink-900 text-base mb-1.5">Manfaatkan Keunggulan Produk Sudah Jadi</h3>
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Karena aplikasi <strong class="text-ink-900">Fiqiher</strong> sudah selesai di bulan Desember, jangan menunda bimbingan hanya karena menunggu fitur baru. Fokus penuh pada penulisan naskah Bab I–III di Desember–Januari.
+              </p>
+            </div>
+
+            <!-- Rule 2 -->
+            <div class="bg-gradient-to-br from-sage-50 to-gold-50 rounded-2xl p-5 border border-gold-300 shadow-card">
+              <div class="w-10 h-10 rounded-xl bg-gold-100 text-gold-600 flex items-center justify-center font-display font-extrabold text-lg mb-3 border border-gold-300">
+                2
+              </div>
+              <h3 class="font-bold text-ink-900 text-base mb-1.5">Aturan 10 Hari Maksimal per Bab</h3>
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Usahakan setiap bab selesai ditulis dan diajukan bimbingan maksimal dalam <strong class="text-gold-600">10 hari</strong> agar tidak ada waktu kosong di antara jadwal bimbingan dosen.
+              </p>
+            </div>
+
+            <!-- Rule 3 -->
+            <div class="bg-white rounded-2xl p-5 border border-sage-200 shadow-card">
+              <div class="w-10 h-10 rounded-xl bg-sage-100 text-sage-800 flex items-center justify-center font-display font-extrabold text-lg mb-3 border border-sage-300">
+                3
+              </div>
+              <h3 class="font-bold text-ink-900 text-base mb-1.5">Paralelkan Administrasi</h3>
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Sambil menunggu hasil penilaian dari validator di bulan Februari, langsung siapkan draf surat izin penelitian dan Google Form angket mahasiswa agar minggu pertama Maret bisa langsung turun lapangan.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sprint Tracker 10 Hari per Bab -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-sage-200 shadow-soft space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-sage-100 pb-4">
+            <div>
+              <h3 class="font-display text-lg sm:text-xl font-extrabold text-ink-900 flex items-center gap-2">
+                <i data-lucide="timer" class="w-5 h-5 text-gold-600"></i>
+                Sprint Tracker 10 Hari per Bab
+              </h3>
+              <p class="text-sm text-ink-600 mt-0.5">
+                Mulai sprint penulisan setiap bab dan pantau tenggat 10 hari kerja agar tidak melewati batas waktu.
+              </p>
+            </div>
+            <span class="font-mono text-xs font-bold px-3 py-1.5 rounded-xl bg-sage-100 text-sage-900 border border-sage-200 self-start sm:self-auto">
+              Target: 5 Bab × 10 Hari
+            </span>
+          </div>
+
+          <div id="sprint-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Rendered dynamically by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 3: KALKULATOR VALIDASI & KEPRAKTISAN (BAB IV)         -->
+      <!-- ========================================================= -->
+      <section id="panel-calculator" class="tab-panel hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display text-xl font-extrabold text-ink-900">Kalkulator Kelayakan Validasi & Kepraktisan (Bab IV)</h2>
+            <p class="text-sm text-ink-600">
+              Hitung otomatis skor skala Likert dari Ahli Materi, Ahli Media, dan Respon 25–30 Mahasiswa PAI beserta narasi Bab IV.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2 bg-white px-3.5 py-2 rounded-2xl border border-sage-200 shadow-xs self-start sm:self-auto">
+            <label class="text-xs font-bold text-ink-700">Skala Likert:</label>
+            <select id="likert-scale-select" onchange="updateLikertScale()" class="text-xs font-bold text-ink-900 bg-cream-50 px-2.5 py-1 rounded-lg border border-sage-300 focus:outline-none cursor-pointer">
+              <option value="4">Skala 1 – 4 (Standar R&D)</option>
+              <option value="5">Skala 1 – 5</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 3 Instrument Cards -->
+        <div id="calculator-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Rendered dynamically by JS -->
+        </div>
+
+        <!-- Overall Recap & Narasi Generator -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-sage-200 shadow-soft space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-sage-100 pb-3">
+            <div>
+              <h3 class="font-display text-lg font-extrabold text-ink-900 flex items-center gap-2">
+                <i data-lucide="file-spreadsheet" class="w-5 h-5 text-gold-600"></i>
+                Draf Narasi Analisis Deskriptif Persentase (Siap Tempel ke Bab IV)
+              </h3>
+              <p class="font-mono text-xs text-ink-600 mt-0.5">Rumus: P = (Σ Skor Perolehan / Σ Skor Maksimal) × 100%</p>
+            </div>
+            <button onclick="copyBab4Narrative()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-sage-700 hover:bg-sage-800 text-white transition shadow-xs cursor-pointer self-start sm:self-auto">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              <span>Salin Narasi Analisis Bab IV</span>
+            </button>
+          </div>
+
+          <textarea id="bab4-narrative-output" rows="8" readonly class="w-full p-4 rounded-2xl text-sm bg-cream-50 border border-sage-200 text-ink-900 leading-relaxed focus:outline-none"></textarea>
+
+          <!-- Kriteria Kelayakan Legend -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center text-xs">
+            <div class="p-2.5 rounded-xl bg-sage-100 text-ink-900 border border-sage-300">
+              <strong class="font-mono block text-sage-800">81% – 100%</strong>
+              <span>Sangat Layak / Praktis</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-sage-50 text-ink-800 border border-sage-200">
+              <strong class="font-mono block text-sage-700">61% – 80%</strong>
+              <span>Layak / Praktis</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-gold-50 text-gold-600 border border-gold-300">
+              <strong class="font-mono block">41% – 60%</strong>
+              <span>Cukup Layak (Revisi)</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-red-50 text-red-700 border border-red-200">
+              <strong class="font-mono block">≤ 40%</strong>
+              <span>Kurang Layak</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 4: LOG BIMBINGAN & RIWAYAT REVISI DOSEN               -->
+      <!-- ========================================================= -->
+      <section id="panel-bimbingan" class="tab-panel hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display text-xl font-extrabold text-ink-900">Log Bimbingan & Riwayat Revisi Dosen</h2>
+            <p class="text-sm text-ink-600">Dokumentasikan setiap arahan dosen pembimbing maupun penguji agar tidak ada revisi yang terlewat.</p>
+          </div>
+          <button onclick="openBimbinganModal()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-sage-700 hover:bg-sage-800 text-white transition shadow-xs cursor-pointer self-start sm:self-auto">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Catat Bimbingan Baru</span>
+          </button>
+        </div>
+
+        <!-- Summary Counters -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-4" id="bimbingan-stats-bar">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Bimbingan List -->
+        <div id="bimbingan-list" class="space-y-3">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 5: BRANKAS TAUTAN & PANDUAN DEMO SEMPRO/SIDANG        -->
+      <!-- ========================================================= -->
+      <section id="panel-vault" class="tab-panel hidden space-y-6">
+        <!-- Quick Access Hub (Brankas Tautan) -->
+        <div class="space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="font-display text-xl font-extrabold text-ink-900">Brankas Tautan & Berkas Penting</h2>
+              <p class="text-sm text-ink-600">Simpan tautan penting penelitianmu untuk akses dan salin dalam 1 klik saat bimbingan atau uji coba.</p>
+            </div>
+            <button onclick="openAddLinkModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-sage-700 hover:bg-sage-800 text-white transition shadow-xs cursor-pointer self-start sm:self-auto">
+              <i data-lucide="link" class="w-4 h-4"></i>
+              <span>Tambah Tautan</span>
+            </button>
+          </div>
+
+          <div id="vault-links-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Rendered dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- Skrip & Checklist Demo Live Fiqiher 5 Menit -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-sage-200 shadow-soft space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-sage-100 pb-4">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-gold-100 text-gold-600 mb-1.5">
+                <i data-lucide="presentation" class="w-3.5 h-3.5"></i>
+                Panduan Presentasi Sempro & Sidang Munaqasyah
+              </span>
+              <h3 class="font-display text-lg sm:text-xl font-extrabold text-ink-900">
+                Skrip Alur Demo Live Aplikasi Fiqiher (Durasi ±5 Menit)
+              </h3>
+              <p class="text-sm text-ink-600 mt-0.5">
+                Urutan demonstrasi fitur paling memukau di hadapan dosen penguji dari pembukaan hingga cetak Mini-Sertifikat.
+              </p>
+            </div>
+            <button onclick="copyDemoScript()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-cream-100 hover:bg-cream-200 text-ink-900 border border-sage-200 transition cursor-pointer self-start sm:self-auto">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              <span>Salin Skrip Demo</span>
+            </button>
+          </div>
+
+          <div id="demo-steps-list" class="space-y-3">
+            <!-- Rendered dynamically by JS -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-sage-200 bg-cream-50 py-5 mt-10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ink-600">
+        <p>
+          <strong class="font-bold text-ink-900">Fiqiher Journey</strong> — Media Pembelajaran Fiqih Haid, Nifas & Istihadhah (Madzhab Syafi'i)
+        </p>
+        <p class="font-medium text-ink-600">Target Lulus Maksimal Mei • Metode R&D ADDIE</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: PANDUAN INSTALASI DI HP & WIDGET                  -->
+  <!-- ========================================================= -->
+  <div id="pwa-guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 border border-sage-200 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-xl bg-sage-100 text-sage-700 flex items-center justify-center">
+            <i data-lucide="smartphone" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display text-lg font-extrabold text-ink-900">Pasang Fiqiher Journey di HP</h3>
+        </div>
+        <button onclick="closeModal('pwa-guide-modal')" class="p-1.5 rounded-lg text-ink-600 hover:bg-sage-50 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-sm text-ink-700 leading-relaxed">
+        <div class="p-3.5 rounded-2xl bg-sage-50 border border-sage-200 space-y-1.5">
+          <h4 class="font-bold text-ink-900 text-xs uppercase tracking-wider text-sage-800">1. Instal Aplikasi Layar Penuh (Android & iPhone)</h4>
+          <p class="text-xs leading-relaxed">
+            Setelah file ini diunggah ke GitHub Pages (<code class="font-mono bg-white px-1.5 py-0.5 rounded border border-sage-200">index.html</code>), buka tautannya di browser HP:
+          </p>
+          <ul class="text-xs space-y-1 list-disc pl-4">
+            <li><strong>Android (Chrome):</strong> Ketuk titik tiga (<code class="font-mono">⋮</code>) → <strong>Tambahkan ke layar utama / Instal aplikasi</strong>.</li>
+            <li><strong>iPhone (Safari):</strong> Ketuk ikon <strong>Bagikan (Share)</strong> → <strong>Tambah ke Layar Utama</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-gold-50 border border-gold-200 space-y-1.5">
+          <h4 class="font-bold text-ink-900 text-xs uppercase tracking-wider text-gold-600">2. Pasang Widget Checklist & Countdown di Layar Utama</h4>
+          <ul class="text-xs space-y-1.5 list-disc pl-4">
+            <li><strong>Widget Checklist Mingguan:</strong> Tambahkan widget <strong>Google Tasks</strong> di layar utama HP agar 15 jadwal skripsi selalu muncul & bisa dicentang langsung.</li>
+            <li><strong>Widget Kalender & Countdown:</strong> Klik tombol <strong>Ekspor Jadwal (.ics)</strong> di aplikasi ini, impor ke kalender HP, lalu pasang widget <strong>Agenda Kalender</strong>.</li>
+            <li><strong>Mode Web Widget (Android):</strong> Jika memakai aplikasi <em>Hermit / Web Widget</em>, arahkan ke tautan <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-gold-200">?widget=1</code> untuk tampilan ringkas.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-between gap-2 pt-2">
+        <button onclick="closeModal('pwa-guide-modal'); enterWidgetMode();" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-cream-100 hover:bg-cream-200 text-ink-900 border border-sage-200 transition cursor-pointer">
+          <i data-lucide="layout-grid" class="w-4 h-4"></i>
+          <span>Coba Mode Widget</span>
+        </button>
+        <button onclick="closeModal('pwa-guide-modal')" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-sage-700 hover:bg-sage-800 text-white transition cursor-pointer">
+          Mengerti
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: TAMBAH TUGAS KUSTOM                                -->
+  <!-- ========================================================= -->
+  <div id="add-task-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-sage-200 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-lg font-extrabold text-ink-900">Tambah Tugas Kustom</h3>
+        <button onclick="closeModal('add-task-modal')" class="p-1.5 rounded-lg text-ink-600 hover:bg-sage-50 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleAddCustomTask(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-ink-800 mb-1">Pilih Bulan Target</label>
+          <select id="new-task-month" required class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-cream-50 border border-sage-300 text-ink-900 focus:outline-none focus:border-sage-600">
+            <option value="m1">Bulan 1: Desember (Judul, Bab I & II)</option>
+            <option value="m2">Bulan 2: Januari (Bab III, Instrumen & Sempro)</option>
+            <option value="m3">Bulan 3: Februari (Validasi Ahli & Revisi)</option>
+            <option value="m4">Bulan 4: Maret (Izin & Uji Coba Terbatas)</option>
+            <option value="m5">Bulan 5: April (Olah Data, Bab IV & V)</option>
+            <option value="m6">Bulan 6: Mei (Pendaftaran & Sidang Munaqasyah)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-ink-800 mb-1">Kelompok Minggu / Tahap</label>
+          <input type="text" id="new-task-week" placeholder="Contoh: Tugas Tambahan Bimbingan" value="Tugas Tambahan & Catatan Dosen" required class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-cream-50 border border-sage-300 text-ink-900 focus:outline-none focus:border-sage-600" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-ink-800 mb-1">Deskripsi Tugas</label>
+          <textarea id="new-task-text" rows="3" placeholder="Tuliskan rincian tugas skripsi yang ingin ditambahkan..." required class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-cream-50 border border-sage-300 text-ink-900 focus:outline-none focus:border-sage-600"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('add-task-modal')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-ink-700 bg-cream-100 hover:bg-cream-200 transition cursor-pointer">
+            Batal
+          </button>
+          <button type="submit" class="px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-sage-700 hover:bg-sage-800 transition cursor-pointer">
+            Simpan Tugas
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: CATATAN PRIBADI PER TUGAS                          -->
+  <!-- ========================================================= -->
+  <div id="note-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-sage-200 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-lg font-extrabold text-ink-900">Catatan Pribadi / Revisi Dosen</h3>
+        <button onclick="closeModal('note-modal')" class="p-1.5 rounded-lg text-ink-600 hover:bg-sage-50 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <p id="note-task-preview" class="text-xs text-ink-800 bg-sage-50 p-3.5 rounded-xl border border-sage-200 leading-relaxed font-medium"></p>
+
+      <form onsubmit="handleSaveNote(event)" class="space-y-3.5">
+        <input type="hidden" id="note-task-id" />
+        <div>
+          <label class="block text-xs font-bold text-ink-800 mb-1">Isi Catatan (Tanggal Bimbingan, Tautan, atau Revisi)</label>
+          <textarea id="note-task-content" rows="4" placeholder="Contoh: Sudah ACC Pembimbing 1 tgl 18 Des, lanjut perbaiki rumusan masalah ke-2..." class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-cream-50 border border-sage-300 text-ink-900 focus:outline-none focus:border-sage-600"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeModal('note-modal')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-ink-700 bg-cream-100 hover:bg-cream-200 transition cursor-pointer">
+            Tutup
+          </button>
+          <button type="submit" class="px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-sage-700 hover:bg-sage-800 transition cursor-pointer">
+            Simpan Catatan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: EKSPOR LAPORAN PROGRES BIMBINGAN                   -->
+  <!-- ========================================================= -->
+  <div id="export-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 border border-sage-200 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-lg font-extrabold text-ink-900">Ringkasan Progres Siap Lapor Bimbingan</h3>
+          <p class="text-xs text-ink-600">Salin teks di bawah ini untuk dikirim via WhatsApp/Email ke Dosen Pembimbing.</p>
+        </div>
+        <button onclick="closeModal('export-modal')" class="p-1.5 rounded-lg text-ink-600 hover:bg-sage-50 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <textarea id="export-textarea" rows="11" readonly class="w-full p-3.5 rounded-2xl text-xs font-mono bg-cream-50 border border-sage-200 text-ink-900 focus:outline-none leading-relaxed"></textarea>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button onclick="downloadExportTxt()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-cream-100 hover:bg-cream-200 text-ink-900 border border-sage-200 transition cursor-pointer">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>Unduh (.txt)</span>
+        </button>
+        <div class="flex gap-2">
+          <button onclick="closeModal('export-modal')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-ink-700 bg-cream-100 hover:bg-cream-200 transition cursor-pointer">
+            Tutup
+          </button>
+          <button onclick="copyExportText()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-sage-700 hover:bg-sage-800 text-white transition cursor-pointer">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            <span>Salin Laporan</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: KONFIRMASI RESET DATA                              -->
+  <!-- ========================================================= -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 border border-sage-200 shadow-xl space-y-4 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mx-auto border border-red-100">
+        <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+      </div>
+      <div>
+        <h3 class="font-display text-lg font-extrabold text-ink-900">Reset Semua Progres?</h3>
+        <p class="text-xs text-ink-600 mt-1.5 leading-relaxed">
+          Seluruh centang checklist, catatan pribadi, tugas kustom, dan timer sprint 10 hari akan dikembalikan ke pengaturan awal.
+        </p>
+      </div>
+      <div class="flex justify-center gap-2 pt-1">
+        <button onclick="closeModal('reset-modal')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-ink-700 bg-cream-100 hover:bg-cream-200 transition cursor-pointer">
+          Batal
+        </button>
+        <button onclick="confirmResetData()" class="px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-red-600 hover:bg-red-700 transition cursor-pointer">
+          Ya, Reset Ulang
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: TAMBAH / EDIT LOG BIMBINGAN                        -->
+  <!-- ========================================================= -->
+  <div id="bimbingan-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 border border-sage-200 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-lg font-extrabold text-ink-900">Catat Sesi Bimbingan & Revisi</h3>
+        <button onclick="closeModal('bimbingan-modal')" class="p-1.5 rounded-lg text-ink-600 hover:bg-sage-50 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleSaveBimbingan(event)" class="space-y-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-ink-800 mb-1">Tanggal Bimbingan</label>
+            <input type="date" id="bim-date" required class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-cream-50 border border-sage-300 text-ink-900 focus:outline-none focus:border-sage-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-ink-800 mb-1">Bagian / Fokus</label>
+            <input type="text" id="bim-topic" placeholder="Contoh: Bab I & Batasan Masalah" required class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-cream-50 border border-sage-300 text-ink-900 focus:outline-none focus:border-sage-600" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-ink-800 mb-1">Catatan Masukan Dosen Pembimbing / Penguji</label>
+          <textarea id="bim-notes" rows="3" placeholder="Tuliskan poin arahan atau revisi yang diminta dosen..." required class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-cream-50 border border-sage-300 text-ink-900 focus:outline-none focus:border-sage-600"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-ink-800 mb-1">Status Tindak Lanjut</label>
+          <select id="bim-status" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-cream-50 border border-sage-300 text-ink-900 focus:outline-none focus:border-sage-600">
+            <option value="Belum Dikerjakan">Belum Dikerjakan</option>
+            <option value="Proses">Proses Revisi</option>
+            <option value="ACC">ACC / Selesai</option>
+          </select>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('bimbingan-modal')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-ink-700 bg-cream-100 hover:bg-cream-200 transition cursor-pointer">
+            Batal
+          </button>
+          <button type="submit" class="px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-sage-700 hover:bg-sage-800 transition cursor-pointer">
+            Simpan Log
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: EDIT / TAMBAH TAUTAN BRANKAS                       -->
+  <!-- ========================================================= -->
+  <div id="link-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-sage-200 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="link-modal-title" class="font-display text-lg font-extrabold text-ink-900">Atur Tautan Penting</h3>
+        <button onclick="closeModal('link-modal')" class="p-1.5 rounded-lg text-ink-600 hover:bg-sage-50 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleSaveLink(event)" class="space-y-3.5">
+        <input type="hidden" id="link-edit-id" />
+        <div>
+          <label class="block text-xs font-bold text-ink-800 mb-1">Nama Tautan / Berkas</label>
+          <input type="text" id="link-title" placeholder="Contoh: Aplikasi Web Fiqiher (GitHub Pages)" required class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-cream-50 border border-sage-300 text-ink-900 focus:outline-none focus:border-sage-600" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-ink-800 mb-1">URL / Alamat Tautan</label>
+          <input type="url" id="link-url" placeholder="https://..." required class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-cream-50 border border-sage-300 text-ink-900 focus:outline-none focus:border-sage-600" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-ink-800 mb-1">Keterangan Singkat</label>
+          <input type="text" id="link-desc" placeholder="Contoh: Tautan publik untuk demo Sempro & uji coba PAI" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-cream-50 border border-sage-300 text-ink-900 focus:outline-none focus:border-sage-600" />
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('link-modal')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-ink-700 bg-cream-100 hover:bg-cream-200 transition cursor-pointer">
+            Batal
+          </button>
+          <button type="submit" class="px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-sage-700 hover:bg-sage-800 transition cursor-pointer">
+            Simpan Tautan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: SALIN DAFTAR PENGINGAT SINKRON GOOGLE TASKS        -->
+  <!-- ========================================================= -->
+  <div id="reminder-sync-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 border border-sage-200 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-lg font-extrabold text-ink-900">Daftar 15 Milestone Fiqiher Journey</h3>
+          <p class="text-xs text-ink-600">Salin daftar tenggat ini untuk disinkronkan ke Google Tasks atau catatan pengingat HP.</p>
+        </div>
+        <button onclick="closeModal('reminder-sync-modal')" class="p-1.5 rounded-lg text-ink-600 hover:bg-sage-50 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <textarea id="reminder-sync-textarea" rows="11" readonly class="w-full p-3.5 rounded-2xl text-xs font-mono bg-cream-50 border border-sage-200 text-ink-900 focus:outline-none leading-relaxed"></textarea>
+
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('reminder-sync-modal')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-ink-700 bg-cream-100 hover:bg-cream-200 transition cursor-pointer">
+          Tutup
+        </button>
+        <button onclick="copyReminderSyncText()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-sage-700 hover:bg-sage-800 text-white transition cursor-pointer">
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          <span>Salin Daftar Pengingat</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                              -->
+  <!-- ========================================================= -->
+  <script>
+    const STORAGE_KEY = 'fiqiher_journey_state_v3';
+
+    // Generate Embedded SVG App Icon & PWA Manifest for Mobile Install
+    function initPWAMetadata() {
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        <rect width="512" height="512" rx="112" fill="#2E4437"/>
+        <rect x="28" y="28" width="456" height="456" rx="90" fill="none" stroke="#D1A856" stroke-width="10" stroke-opacity="0.6"/>
+        <circle cx="256" cy="220" r="96" fill="none" stroke="#F5EEDB" stroke-width="18"/>
+        <polygon points="256,144 282,220 256,296 230,220" fill="#D1A856"/>
+        <circle cx="256" cy="220" r="16" fill="#2E4437"/>
+        <text x="256" y="388" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="54" fill="#FDFCF9" letter-spacing="1">FIQIHER</text>
+        <text x="256" y="432" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="26" fill="#DEC285" letter-spacing="4">JOURNEY</text>
+      </svg>`;
+
+      const iconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+      const appleIcon = document.getElementById('pwa-apple-icon');
+      const favIcon = document.getElementById('pwa-favicon');
+      if (appleIcon) appleIcon.href = iconDataUrl;
+      if (favIcon) favIcon.href = iconDataUrl;
+
+      const manifestObj = {
+        name: 'Fiqiher Journey — Peta Jalan Skripsi R&D ADDIE',
+        short_name: 'Fiqiher Journey',
+        description: 'Peta Jalan Skripsi R&D ADDIE (Target Lulus Maksimal Mei)',
+        start_url: './',
+        display: 'standalone',
+        background_color: '#F8F6F0',
+        theme_color: '#2E4437',
+        icons: [
+          {
+            src: iconDataUrl,
+            sizes: '512x512',
+            type: 'image/svg+xml',
+            purpose: 'any maskable'
+          }
+        ]
+      };
+
+      const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+      const manifestUrl = URL.createObjectURL(manifestBlob);
+      const manifestLink = document.getElementById('pwa-manifest');
+      if (manifestLink) manifestLink.href = manifestUrl;
+    }
+
+    // 15 Milestone Terjadwal (Sinkron antara Fiqiher Journey, file .ics, dan Google Tasks)
+    const SCHEDULED_MILESTONES = [
+      { date: '2026-12-16', title: '[Fiqiher Journey] Ajukan judul final & kunci 4 batasan masalah', desc: 'Rujukan Safinatun Najah & Fathul Qarib, web mandiri, sampel mahasiswa PAI.' },
+      { date: '2026-12-19', title: '[Fiqiher Journey] Selesaikan draf Bab I (Pendahuluan)', desc: 'Latar belakang (research gap & novelty), batasan, rumusan, tujuan, dan manfaat.' },
+      { date: '2026-12-21', title: '[Fiqiher Journey] Upload index.html Fiqiher ke GitHub Pages', desc: 'Tautan publik siap ditunjukkan pada bimbingan pertama.' },
+      { date: '2026-12-28', title: '[Fiqiher Journey] Selesaikan draf Bab II (Kajian Pustaka)', desc: 'Media web, gamifikasi PAI, serta Fiqih Haid, Nifas, dan Istihadhah.' },
+      { date: '2026-12-31', title: '[Fiqiher Journey] Target ACC Bab I & Bab II oleh Dospem', desc: 'Bimbingan intensif agar Januari langsung fokus Bab III.' },
+      { date: '2027-01-14', title: '[Fiqiher Journey] Selesaikan Bab III & 3 Instrumen Angket Likert', desc: 'Prosedur ADDIE + angket Ahli Materi, Ahli Media, dan Respon Mahasiswa PAI.' },
+      { date: '2027-01-25', title: '[Fiqiher Journey] Pelaksanaan Seminar Proposal (Sempro)', desc: 'Presentasi proposal & demo langsung aplikasi Fiqiher.' },
+      { date: '2027-02-14', title: '[Fiqiher Journey] Revisi Sempro & Ajukan Validasi Ahli Materi + Media', desc: 'Serahkan naskah materi, tautan Fiqiher, dan lembar validasi ke 2 dosen ahli.' },
+      { date: '2027-02-28', title: '[Fiqiher Journey] Rekap Skor Validasi & Revisi Produk Fiqiher', desc: 'Perbarui index.html di GitHub Pages sesuai saran validator.' },
+      { date: '2027-03-14', title: '[Fiqiher Journey] Urus Izin Penelitian & Siapkan Google Form Angket', desc: 'Koordinasi 1 kelas uji coba mahasiswa PAI (25-30 orang).' },
+      { date: '2027-03-31', title: '[Fiqiher Journey] Tuntaskan Uji Coba Terbatas & Data 25-30 Responden', desc: 'Pandu mahasiswa mencoba 11 level, wheel, kalkulator siklus & kuis.' },
+      { date: '2027-04-15', title: '[Fiqiher Journey] Olah Data Statistik & Selesaikan Bab IV', desc: 'Hitung persentase kelayakan & susun deskripsi setiap tahap ADDIE.' },
+      { date: '2027-04-30', title: '[Fiqiher Journey] Selesaikan Bab V, Lampiran, & ACC Naskah Lengkap', desc: 'Lengkapi lembar validasi bertanda tangan, rekap angket & dokumentasi.' },
+      { date: '2027-05-14', title: '[Fiqiher Journey] Daftar Sidang Skripsi & Siapkan Slide Hasil', desc: 'Lengkapi syarat administrasi pendaftaran sidang di fakultas/prodi PAI.' },
+      { date: '2027-05-28', title: '[Fiqiher Journey] Target Sidang Munaqasyah & Lulus Mei!', desc: 'Demo live aplikasi Fiqiher & cetak contoh Mini-Sertifikat Kelulusan Digital.' }
+    ];
+
+    // Default Roadmap & Checklist Data
+    const DEFAULT_MONTHS = [
+      {
+        id: 'm1',
+        monthNumber: 1,
+        name: 'Desember',
+        fullTitle: 'Bulan 1: Desember — Penguncian Judul, Bab I, & Bab II',
+        addiePhase: 'Analysis & Design',
+        mainTarget: 'ACC Judul, Bab I (Pendahuluan), & Bab II (Kajian Pustaka)',
+        productStatus: 'Selesai (Mode Rilis Publik Siap Unggah)',
+        badgeColor: 'sage',
+        weeks: [
+          {
+            title: 'Minggu 3 (15–21 Desember — Akselerasi Bab I & Hosting Awal)',
+            tasks: [
+              {
+                id: 't1_1',
+                dueDate: '16 Des 2026',
+                text: 'Ajukan judul final ke dosen pembimbing dan kunci 4 batasan masalah (rujukan Safinatun Najah & Fathul Qarib, aplikasi web mandiri, sampel mahasiswa PAI, output hingga uji validitas & kepraktisan).',
+                completed: false,
+                note: ''
+              },
+              {
+                id: 't1_2',
+                dueDate: '19 Des 2026',
+                text: 'Susun Latar Belakang (memuat research gap & novelty), Batasan Masalah, Rumusan Masalah, Tujuan, dan Manfaat Penelitian.',
+                completed: false,
+                note: ''
+              },
+              {
+                id: 't1_3',
+                dueDate: '21 Des 2026',
+                text: 'Unggah file index.html Fiqiher ke GitHub Pages agar tautan langsung bisa ditunjukkan saat bimbingan pertama.',
+                completed: false,
+                note: ''
+              }
+            ]
+          },
+          {
+            title: 'Minggu 4 (22–31 Desember — Penyusunan Bab II Kajian Pustaka)',
+            tasks: [
+              {
+                id: 't1_4',
+                dueDate: '28 Des 2026',
+                text: 'Susun kajian teori media pembelajaran berbasis web, konsep gamifikasi pembelajaran PAI, dan kerangka materi Fiqih Haid, Nifas, dan Istihadhah (Safinatun Najah & Fathul Qarib).',
+                completed: false,
+                note: ''
+              },
+              {
+                id: 't1_5',
+                dueDate: '31 Des 2026',
+                text: 'Bimbingan intensif Bab I & Bab II hingga memperoleh persetujuan lanjut ke Bab III.',
+                completed: false,
+                note: ''
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'm2',
+        monthNumber: 2,
+        name: 'Januari',
+        fullTitle: 'Bulan 2: Januari — Bab III, Instrumen, & Seminar Proposal (Sempro)',
+        addiePhase: 'Design & Development',
+        mainTarget: 'Bab III (Metode R&D), Instrumen Validasi, & Seminar Proposal',
+        productStatus: 'Unggah ke GitHub Pages & demo saat Sempro',
+        badgeColor: 'sage',
+        weeks: [
+          {
+            title: 'Minggu 1–2 (Penyusunan Bab III & 3 Instrumen Angket)',
+            tasks: [
+              {
+                id: 't2_1',
+                dueDate: '07 Jan 2027',
+                text: 'Tuliskan prosedur pengembangan Model ADDIE secara ringkas dan operasional.',
+                completed: false,
+                note: ''
+              },
+              {
+                id: 't2_2',
+                dueDate: '12 Jan 2027',
+                text: 'Susun 3 instrumen angket skala Likert: (1) Lembar Validasi Ahli Materi Fiqih, (2) Lembar Validasi Ahli Media Pembelajaran, dan (3) Angket Respon Kepraktisan Mahasiswa PAI.',
+                completed: false,
+                note: ''
+              },
+              {
+                id: 't2_3',
+                dueDate: '14 Jan 2027',
+                text: 'Minta rekomendasi nama validator ahli materi dan ahli media kepada dosen pembimbing.',
+                completed: false,
+                note: ''
+              }
+            ]
+          },
+          {
+            title: 'Minggu 3–4 (Persiapan & Pelaksanaan Sempro)',
+            tasks: [
+              {
+                id: 't2_4',
+                dueDate: '20 Jan 2027',
+                text: 'Siapkan salindia (slide) presentasi proposal dan buka tautan aplikasi Fiqiher sebagai nilai jual utama saat ujian proposal.',
+                completed: false,
+                note: ''
+              },
+              {
+                id: 't2_5',
+                dueDate: '25 Jan 2027',
+                text: 'Laksanakan Seminar Proposal dan catat seluruh masukan dosen penguji.',
+                completed: false,
+                note: ''
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'm3',
+        monthNumber: 3,
+        name: 'Februari',
+        fullTitle: 'Bulan 3: Februari — Validasi Ahli Materi & Ahli Media',
+        addiePhase: 'Development',
+        mainTarget: 'Validasi Ahli Materi Fiqih & Validasi Ahli Media + Revisi',
+        productStatus: 'Revisi minor konten/tampilan sesuai catatan validator',
+        badgeColor: 'gold',
+        weeks: [
+          {
+            title: 'Minggu 1–2 (Revisi Proposal & Pengajuan Validasi)',
+            tasks: [
+              {
+                id: 't3_1',
+                dueDate: '07 Feb 2027',
+                text: 'Perbaiki naskah proposal sesuai berita acara Sempro.',
+                completed: false,
+                note: ''
+              },
+              {
+                id: 't3_2',
+                dueDate: '14 Feb 2027',
+                text: 'Serahkan naskah materi, tautan aplikasi Fiqiher, dan lembar validasi kepada 1 Dosen Ahli Materi Fiqih dan 1 Dosen Ahli Media.',
+                completed: false,
+                note: ''
+              }
+            ]
+          },
+          {
+            title: 'Minggu 3–4 (Pengambilan Hasil Validasi & Revisi Produk)',
+            tasks: [
+              {
+                id: 't3_3',
+                dueDate: '22 Feb 2027',
+                text: 'Ambil hasil penilaian validasi dari kedua ahli dan rekap skor persentasenya.',
+                completed: false,
+                note: ''
+              },
+              {
+                id: 't3_4',
+                dueDate: '28 Feb 2027',
+                text: 'Lakukan revisi ringan pada aplikasi Fiqiher berdasarkan saran validator (lalu perbarui file index.html di GitHub Pages).',
+                completed: false,
+                note: ''
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'm4',
+        monthNumber: 4,
+        name: 'Maret',
+        fullTitle: 'Bulan 4: Maret — Izin Penelitian & Uji Coba Terbatas Mahasiswa PAI',
+        addiePhase: 'Implementation',
+        mainTarget: 'Izin Penelitian & Uji Coba Terbatas (25–30 Mahasiswa PAI)',
+        productStatus: 'Tautan publik aktif & pengumpulan data angket responden',
+        badgeColor: 'sage',
+        weeks: [
+          {
+            title: 'Minggu 1–2 (Administrasi Izin & Koordinasi Kelas Uji Coba)',
+            tasks: [
+              {
+                id: 't4_1',
+                dueDate: '07 Mar 2027',
+                text: 'Urus surat izin penelitian dari fakultas/prodi PAI.',
+                completed: false,
+                note: ''
+              },
+              {
+                id: 't4_2',
+                dueDate: '14 Mar 2027',
+                text: 'Siapkan Google Form angket respon kepraktisan mahasiswa dan jadwalkan uji coba dengan 1 kelas mahasiswa PAI (±25–30 orang).',
+                completed: false,
+                note: ''
+              }
+            ]
+          },
+          {
+            title: 'Minggu 3–4 (Pelaksanaan Uji Coba & Pengumpulan Data)',
+            tasks: [
+              {
+                id: 't4_3',
+                dueDate: '24 Mar 2027',
+                text: 'Pandu mahasiswa PAI mencoba seluruh fitur Fiqiher (Peta Belajar 11 Level, Bedah Pasal ala Duolingo, Circular Cycle Wheel, Kalkulator Siklus, Kuis Studi Kasus, dan Mini-Sertifikat).',
+                completed: false,
+                note: ''
+              },
+              {
+                id: 't4_4',
+                dueDate: '31 Mar 2027',
+                text: 'Kumpulkan seluruh jawaban angket respon kepraktisan mahasiswa (target 25–30 responden tuntas sebelum akhir Maret).',
+                completed: false,
+                note: ''
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'm5',
+        monthNumber: 5,
+        name: 'April',
+        fullTitle: 'Bulan 5: April — Analisis Data, Penyusunan Bab IV & Bab V',
+        addiePhase: 'Evaluation',
+        mainTarget: 'Olah Data Kuantitatif-Deskriptif, Bab IV, & Bab V',
+        productStatus: 'Finalisasi versi rilis aplikasi Fiqiher sebagai lampiran',
+        badgeColor: 'sage',
+        weeks: [
+          {
+            title: 'Minggu 1–2 (Olah Data & Penyusunan Bab IV)',
+            tasks: [
+              {
+                id: 't5_1',
+                dueDate: '07 Apr 2027',
+                text: 'Hitung persentase kelayakan dari Ahli Materi, Ahli Media, dan Respon Mahasiswa menggunakan rumus statistik deskriptif persentase.',
+                completed: false,
+                note: ''
+              },
+              {
+                id: 't5_2',
+                dueDate: '15 Apr 2027',
+                text: 'Tuliskan deskripsi hasil pengembangan setiap tahap ADDIE beserta tangkapan layar (screenshot) fitur utama Fiqiher.',
+                completed: false,
+                note: ''
+              }
+            ]
+          },
+          {
+            title: 'Minggu 3–4 (Penyusunan Bab V & ACC Pembimbing)',
+            tasks: [
+              {
+                id: 't5_3',
+                dueDate: '24 Apr 2027',
+                text: 'Susun Simpulan dan Saran di Bab V, lengkapi daftar pustaka serta seluruh lampiran (instrumen, lembar validasi bertanda tangan, rekap angket, dan dokumentasi uji coba).',
+                completed: false,
+                note: ''
+              },
+              {
+                id: 't5_4',
+                dueDate: '30 Apr 2027',
+                text: 'Ajukan ACC naskah lengkap kepada dosen pembimbing.',
+                completed: false,
+                note: ''
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'm6',
+        monthNumber: 6,
+        name: 'Mei',
+        fullTitle: 'Bulan 6: Mei — Pendaftaran & Sidang Munaqasyah (Target Lulus)',
+        addiePhase: 'Finalisasi & Ujian',
+        mainTarget: 'ACC Naskah Lengkap, Pendaftaran, & Sidang Munaqasyah',
+        productStatus: 'Demonstrasi langsung aplikasi & Mini-Sertifikat saat sidang',
+        badgeColor: 'gold',
+        weeks: [
+          {
+            title: 'Minggu 1–2 (Pendaftaran Sidang Skripsi)',
+            tasks: [
+              {
+                id: 't6_1',
+                dueDate: '07 Mei 2027',
+                text: 'Lengkapi syarat administrasi pendaftaran sidang skripsi di fakultas/prodi PAI.',
+                completed: false,
+                note: ''
+              },
+              {
+                id: 't6_2',
+                dueDate: '14 Mei 2027',
+                text: 'Siapkan salindia presentasi hasil penelitian dan panduan demo aplikasi.',
+                completed: false,
+                note: ''
+              }
+            ]
+          },
+          {
+            title: 'Minggu 3–4 (Pelaksanaan Sidang Munaqasyah)',
+            tasks: [
+              {
+                id: 't6_3',
+                dueDate: '28 Mei 2027',
+                text: 'Laksanakan Sidang Munaqasyah dengan demonstrasi langsung aplikasi Fiqiher serta pencetakan contoh Mini-Sertifikat Kelulusan Digital di depan dewan penguji.',
+                completed: false,
+                note: ''
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const DEFAULT_SPRINTS = [
+      { id: 'bab1', title: 'Bab I: Pendahuluan', desc: 'Latar Belakang, Batasan, Rumusan, Tujuan & Manfaat', startDate: '', status: 'idle' },
+      { id: 'bab2', title: 'Bab II: Kajian Pustaka', desc: 'Teori Web, Gamifikasi PAI, Fiqih Haid/Nifas/Istihadhah', startDate: '', status: 'idle' },
+      { id: 'bab3', title: 'Bab III: Metode R&D', desc: 'Prosedur ADDIE, Instrumen Angket Likert & Teknik Analisis', startDate: '', status: 'idle' },
+      { id: 'bab4', title: 'Bab IV: Hasil & Pembahasan', desc: 'Hasil Tahap ADDIE, Skor Validasi Ahli & Uji Coba PAI', startDate: '', status: 'idle' },
+      { id: 'bab5', title: 'Bab V: Penutup & Lampiran', desc: 'Simpulan, Saran, Daftar Pustaka & Kelengkapan Lampiran', startDate: '', status: 'idle' }
+    ];
+
+    const DEFAULT_CALCULATOR = {
+      scale: 4,
+      materi: { title: 'Validasi Ahli Materi Fiqih', validator: 'Dosen Ahli Materi Fiqih', items: 15, score: 54 },
+      media: { title: 'Validasi Ahli Media', validator: 'Dosen Ahli Media Pembelajaran', items: 15, score: 56 },
+      mahasiswa: { title: 'Respon Kepraktisan Mahasiswa PAI', validator: '28 Mahasiswa PAI (Uji Terbatas)', items: 12, respondents: 28, score: 1210 }
+    };
+
+    const DEFAULT_BIMBINGAN = [
+      {
+        id: 'bim_1',
+        date: '2026-12-15',
+        topic: 'Pengajuan Judul Final & 4 Batasan Masalah',
+        notes: 'Pastikan 4 batasan masalah mencakup rujukan Safinatun Najah & Fathul Qarib, web mandiri, sampel mahasiswa PAI, dan output hingga uji validitas & kepraktisan.',
+        status: 'Proses'
+      }
+    ];
+
+    const DEFAULT_LINKS = [
+      {
+        id: 'lnk_1',
+        title: 'Aplikasi Web Fiqiher (GitHub Pages)',
+        url: 'https://username.github.io/fiqiher/',
+        desc: 'Tautan utama produk untuk demo bimbingan, Sempro, uji coba kelas, dan Sidang.'
+      },
+      {
+        id: 'lnk_2',
+        title: 'Google Drive Naskah Skripsi (Bab I – V)',
+        url: 'https://drive.google.com/',
+        desc: 'Folder penyimpanan naskah Word, PDF revisi, dan salindia presentasi.'
+      },
+      {
+        id: 'lnk_3',
+        title: 'Google Form Angket Kepraktisan Mahasiswa PAI',
+        url: 'https://docs.google.com/forms/',
+        desc: 'Tautan angket skala Likert untuk 25–30 responden mahasiswa PAI (bulan Maret).'
+      },
+      {
+        id: 'lnk_4',
+        title: 'Folder Instrumen Validasi & Surat Izin',
+        url: 'https://drive.google.com/',
+        desc: 'Lembar validasi Ahli Materi, Ahli Media, dan draf surat izin penelitian.'
+      }
+    ];
+
+    const DEMO_STEPS = [
+      {
+        id: 'demo_1',
+        time: 'Menit 0:00 – 0:45',
+        title: '1. Pembukaan & Peta Belajar 11 Level (Gamifikasi)',
+        script: 'Tunjukkan halaman utama Fiqiher, jelaskan struktur kurikulum berjenjang 11 level yang diadaptasi sistematis dari kitab Safinatun Najah dan Fathul Qarib.'
+      },
+      {
+        id: 'demo_2',
+        time: 'Menit 0:45 – 1:45',
+        title: '2. Bedah Pasal ala Duolingo & Interaksi Mikro',
+        script: 'Buka salah satu level materi (misal Batas Minimal & Maksimal Haid), tunjukkan kartu materi ringkas dan latihan interaktif bertahap dengan umpan balik langsung.'
+      },
+      {
+        id: 'demo_3',
+        time: 'Menit 1:45 – 2:45',
+        title: '3. Circular Cycle Wheel (Visualisasi Siklus 24 Jam / 15 Hari)',
+        script: 'Demonstrasikan roda siklus interaktif untuk memvisualisasikan masa haid, masa suci minimal 15 hari, dan batas nifas secara intuitif bagi mahasiswa.'
+      },
+      {
+        id: 'demo_4',
+        time: 'Menit 2:45 – 3:45',
+        title: '4. Kalkulator Siklus Haid & Istihadhah',
+        script: 'Masukkan contoh tanggal keluar darah dan berhenti darah untuk menunjukkan bagaimana sistem membantu menentukan status hukum ibadah berdasarkan kaidah Madzhab Syafi’i.'
+      },
+      {
+        id: 'demo_5',
+        time: 'Menit 3:45 – 4:30',
+        title: '5. Kuis Studi Kasus Fiqih Wanita',
+        script: 'Kerjakan 1–2 soal studi kasus nyata (misal kasus darah terputus-putus atau istihadhah) untuk menunjukkan evaluasi pemahaman tingkat tinggi.'
+      },
+      {
+        id: 'demo_6',
+        time: 'Menit 4:30 – 5:00',
+        title: '6. Pencetakan Mini-Sertifikat Kelulusan Digital (Penutup Memukau)',
+        script: 'Tunjukkan fitur klaim & cetak Mini-Sertifikat Kelulusan Digital lengkap dengan nama mahasiswa sebagai bentuk apresiasi gamifikasi sekaligus bukti ketuntasan belajar.'
+      }
+    ];
+
+    // App State
+    let appState = {
+      months: [],
+      sprints: [],
+      calculator: JSON.parse(JSON.stringify(DEFAULT_CALCULATOR)),
+      bimbingan: [],
+      links: [],
+      demoChecked: {},
+      alarm: { enabled: false, time: '08:00', lastTriggeredDate: '' },
+      selectedMonthFilter: 'all',
+      activeTab: 'roadmap',
+      celebrated100: false
+    };
+
+    // Load from localStorage (migrating older keys seamlessly)
+    function loadState() {
+      try {
+        const saved =
+          localStorage.getItem(STORAGE_KEY) ||
+          localStorage.getItem('fiqiher_thesis_tracker_v2') ||
+          localStorage.getItem('fiqiher_thesis_tracker_v1');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          appState.months = parsed.months || JSON.parse(JSON.stringify(DEFAULT_MONTHS));
+          appState.sprints = parsed.sprints || JSON.parse(JSON.stringify(DEFAULT_SPRINTS));
+          appState.calculator = parsed.calculator || JSON.parse(JSON.stringify(DEFAULT_CALCULATOR));
+          appState.bimbingan = parsed.bimbingan || JSON.parse(JSON.stringify(DEFAULT_BIMBINGAN));
+          appState.links = parsed.links || JSON.parse(JSON.stringify(DEFAULT_LINKS));
+          appState.demoChecked = parsed.demoChecked || {};
+          appState.alarm = parsed.alarm || { enabled: false, time: '08:00', lastTriggeredDate: '' };
+          appState.selectedMonthFilter = parsed.selectedMonthFilter || 'all';
+          appState.activeTab = parsed.activeTab || 'roadmap';
+          appState.celebrated100 = parsed.celebrated100 || false;
+        } else {
+          resetDefaultsInMemory();
+        }
+      } catch (e) {
+        resetDefaultsInMemory();
+      }
+    }
+
+    function resetDefaultsInMemory() {
+      appState.months = JSON.parse(JSON.stringify(DEFAULT_MONTHS));
+      appState.sprints = JSON.parse(JSON.stringify(DEFAULT_SPRINTS));
+      appState.calculator = JSON.parse(JSON.stringify(DEFAULT_CALCULATOR));
+      appState.bimbingan = JSON.parse(JSON.stringify(DEFAULT_BIMBINGAN));
+      appState.links = JSON.parse(JSON.stringify(DEFAULT_LINKS));
+      appState.demoChecked = {};
+      appState.alarm = { enabled: false, time: '08:00', lastTriggeredDate: '' };
+      appState.selectedMonthFilter = 'all';
+      appState.celebrated100 = false;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error('Gagal menyimpan state:', e);
+      }
+    }
+
+    // Widget Mode Toggle (?widget=1)
+    let isWidgetMode = false;
+
+    function checkInitialWidgetMode() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('widget') === '1') {
+        enterWidgetMode(false);
+      }
+    }
+
+    function enterWidgetMode(updateUrl = true) {
+      isWidgetMode = true;
+      document.getElementById('full-app-container').classList.add('hidden');
+      document.getElementById('widget-mode-container').classList.remove('hidden');
+      renderWidgetView();
+      if (updateUrl) {
+        const url = new URL(window.location);
+        url.searchParams.set('widget', '1');
+        window.history.replaceState({}, '', url);
+      }
+      lucide.createIcons();
+    }
+
+    function exitWidgetMode() {
+      isWidgetMode = false;
+      document.getElementById('widget-mode-container').classList.add('hidden');
+      document.getElementById('full-app-container').classList.remove('hidden');
+      const url = new URL(window.location);
+      url.searchParams.delete('widget');
+      window.history.replaceState({}, '', url);
+      updateOverallUI();
+      switchTab(appState.activeTab || 'roadmap');
+      lucide.createIcons();
+    }
+
+    function renderWidgetView() {
+      const stats = getStats();
+      const wText = document.getElementById('w-overall-text');
+      const wBar = document.getElementById('w-overall-bar');
+      if (wText) wText.textContent = `${stats.overallPercent}% (${stats.completedTasks}/${stats.totalTasks})`;
+      if (wBar) wBar.style.width = `${stats.overallPercent}%`;
+
+      // Determine active month (fallback to first month with incomplete tasks)
+      let activeMonth = appState.months.find(m => m.weeks.some(w => w.tasks.some(t => !t.completed))) || appState.months[0];
+      const wLabel = document.getElementById('w-month-label');
+      if (wLabel && activeMonth) wLabel.textContent = `${activeMonth.name} • ${activeMonth.addiePhase}`;
+
+      const listEl = document.getElementById('widget-checklist-items');
+      if (!listEl || !activeMonth) return;
+
+      let tasks = [];
+      activeMonth.weeks.forEach((w, wIdx) => {
+        w.tasks.forEach(t => {
+          tasks.push({ monthId: activeMonth.id, wIdx, task: t });
+        });
+      });
+
+      listEl.innerHTML = tasks.slice(0, 5).map(item => {
+        const t = item.task;
+        return `
+          <label class="flex items-start gap-3 p-2.5 rounded-xl border border-sage-200 bg-cream-50/70 cursor-pointer">
+            <input type="checkbox" class="task-checkbox mt-0.5" ${t.completed ? 'checked' : ''} onchange="toggleTaskFromWidget('${item.monthId}', ${item.wIdx}, '${t.id}')" />
+            <div class="flex-1 min-w-0">
+              ${t.dueDate ? `<span class="font-mono text-[10px] font-bold text-sage-700 block">${escapeHTML(t.dueDate)}</span>` : ''}
+              <span class="text-xs leading-snug block ${t.completed ? 'line-through text-ink-600' : 'text-ink-900 font-medium'}">
+                ${escapeHTML(t.text)}
+              </span>
+            </div>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function toggleTaskFromWidget(monthId, weekIdx, taskId) {
+      const month = appState.months.find(m => m.id === monthId);
+      if (!month) return;
+      const task = month.weeks[weekIdx].tasks.find(t => t.id === taskId);
+      if (!task) return;
+      task.completed = !task.completed;
+      saveState();
+      updateOverallUI();
+      renderWidgetView();
+      if (task.completed) showToast('Tugas selesai! Mantap!');
+    }
+
+    // Toast Helper
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'success' ? 'bg-sage-900 text-white border-sage-700' : 'bg-gold-600 text-white border-gold-500';
+      toast.className = `pointer-events-auto flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold shadow-lg border transition-all duration-300 transform translate-y-2 opacity-0 ${bgClass}`;
+      toast.innerHTML = `
+        <i data-lucide="${type === 'success' ? 'check-circle-2' : 'sparkles'}" class="w-4 h-4 text-gold-300 shrink-0"></i>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      lucide.createIcons({ root: toast });
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // Smart Focus Week Detection
+    function updateSmartFocusBanner() {
+      const now = new Date();
+      const month = now.getMonth();
+      const day = now.getDate();
+
+      let badge = 'Bulan 1 • Minggu 3 (15–21 Desember)';
+      let title = 'Akselerasi Bab I & Hosting Awal GitHub Pages Fiqiher';
+      let desc = 'Target prioritas minggu ini: Ajukan judul final & kunci 4 batasan masalah, susun draf Bab I, dan unggah file index.html Fiqiher ke GitHub Pages.';
+
+      if (month === 11 && day >= 22) {
+        badge = 'Bulan 1 • Minggu 4 (22–31 Desember)';
+        title = 'Penyusunan Bab II Kajian Pustaka & Target ACC Bab I–II';
+        desc = 'Fokus susun teori media web, gamifikasi PAI, dan Fiqih Haid/Nifas/Istihadhah (Safinatun Najah & Fathul Qarib) hingga ACC lanjut Bab III.';
+      } else if (month === 0) {
+        badge = day <= 15 ? 'Bulan 2 • Minggu 1–2 Januari' : 'Bulan 2 • Minggu 3–4 Januari';
+        title = day <= 15 ? 'Bab III Metode R&D & 3 Instrumen Angket Likert' : 'Persiapan & Pelaksanaan Seminar Proposal (Sempro)';
+        desc = day <= 15
+          ? 'Tuliskan prosedur operasional ADDIE dan susun lembar validasi Ahli Materi, Ahli Media, serta angket respon mahasiswa PAI.'
+          : 'Siapkan salindia presentasi proposal dan buka tautan aplikasi Fiqiher sebagai nilai jual utama saat ujian proposal.';
+      } else if (month === 1) {
+        badge = 'Bulan 3 • Februari (Fase Development)';
+        title = 'Validasi Ahli Materi Fiqih & Ahli Media + Revisi Produk';
+        desc = 'Serahkan lembar validasi kepada 2 dosen ahli, rekap skor kelayakan, dan perbarui file index.html Fiqiher sesuai saran validator.';
+      } else if (month === 2) {
+        badge = 'Bulan 4 • Maret (Fase Implementation)';
+        title = 'Izin Penelitian & Uji Coba Terbatas (25–30 Mahasiswa PAI)';
+        desc = 'Pandu 1 kelas mahasiswa PAI mencoba seluruh fitur Fiqiher dan kumpulkan angket kepraktisan sebelum akhir Maret.';
+      } else if (month === 3) {
+        badge = 'Bulan 5 • April (Fase Evaluation)';
+        title = 'Olah Data Statistik Deskriptif, Bab IV, & Bab V';
+        desc = 'Gunakan tab Kalkulator Bab IV untuk menghitung persentase kelayakan, lengkapi lampiran, dan ajukan ACC naskah lengkap.';
+      } else if (month === 4) {
+        badge = 'Bulan 6 • Mei (Target Lulus!)';
+        title = 'Pendaftaran & Pelaksanaan Sidang Munaqasyah';
+        desc = 'Siapkan panduan demo 5 menit aplikasi Fiqiher dan cetak contoh Mini-Sertifikat Kelulusan Digital di depan dewan penguji.';
+      }
+
+      document.getElementById('active-focus-badge').textContent = badge;
+      document.getElementById('active-focus-title').textContent = title;
+      document.getElementById('active-focus-desc').textContent = desc;
+    }
+
+    // Daily Alarm & Gentle Web Audio Chime
+    function playGentleChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.16);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + i * 0.16 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.16 + 0.55);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.16);
+          osc.stop(ctx.currentTime + i * 0.16 + 0.6);
+        });
+      } catch (e) {}
+    }
+
+    function initAlarmUI() {
+      const toggle = document.getElementById('daily-alarm-toggle');
+      const status = document.getElementById('daily-alarm-status');
+      const timeInput = document.getElementById('daily-alarm-time');
+      if (!toggle || !status || !timeInput) return;
+
+      toggle.checked = !!appState.alarm.enabled;
+      timeInput.value = appState.alarm.time || '08:00';
+      status.textContent = appState.alarm.enabled ? 'Aktif' : 'Nonaktif';
+      status.className = appState.alarm.enabled ? 'text-xs font-bold text-gold-300' : 'text-xs font-semibold text-sage-200';
+    }
+
+    function toggleDailyAlarm() {
+      const toggle = document.getElementById('daily-alarm-toggle');
+      appState.alarm.enabled = toggle.checked;
+      saveState();
+      initAlarmUI();
+
+      if (appState.alarm.enabled) {
+        if ('Notification' in window && Notification.permission === 'default') {
+          Notification.requestPermission();
+        }
+        showToast(`Pengingat harian Fiqiher Journey aktif pukul ${appState.alarm.time} WIB.`);
+      } else {
+        showToast('Pengingat harian dinonaktifkan.');
+      }
+    }
+
+    function saveAlarmSettings() {
+      const timeInput = document.getElementById('daily-alarm-time');
+      appState.alarm.time = timeInput.value || '08:00';
+      saveState();
+      if (appState.alarm.enabled) {
+        showToast(`Jam pengingat diperbarui ke ${appState.alarm.time} WIB.`);
+      }
+    }
+
+    function testBrowserReminder() {
+      playGentleChime();
+      const title = document.getElementById('active-focus-title').textContent;
+      showToast(`Fiqiher Journey: ${title}`);
+
+      if ('Notification' in window) {
+        if (Notification.permission === 'granted') {
+          new Notification('Fiqiher Journey — Pengingat Skripsi', { body: title });
+        } else if (Notification.permission !== 'denied') {
+          Notification.requestPermission().then(perm => {
+            if (perm === 'granted') {
+              new Notification('Fiqiher Journey — Pengingat Skripsi', { body: title });
+            }
+          });
+        }
+      }
+    }
+
+    function checkDailyAlarmTick() {
+      if (!appState.alarm || !appState.alarm.enabled) return;
+      const now = new Date();
+      const todayKey = now.toISOString().split('T')[0];
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const currentHM = `${hh}:${mm}`;
+
+      if (currentHM === appState.alarm.time && appState.alarm.lastTriggeredDate !== todayKey) {
+        appState.alarm.lastTriggeredDate = todayKey;
+        saveState();
+        testBrowserReminder();
+      }
+    }
+
+    // Export .ics Calendar File
+    function exportICS() {
+      const alarmTime = (appState.alarm && appState.alarm.time ? appState.alarm.time : '08:00').replace(':', '') + '00';
+      let icsLines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Fiqiher Journey//Target Lulus Mei//ID',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH'
+      ];
+
+      SCHEDULED_MILESTONES.forEach((m, index) => {
+        const cleanDate = m.date.replace(/-/g, '');
+        const uid = `fiqiher-journey-${index + 1}-${cleanDate}@fiqiher.app`;
+        icsLines.push(
+          'BEGIN:VEVENT',
+          `UID:${uid}`,
+          `DTSTAMP:${cleanDate}T010000Z`,
+          `DTSTART:${cleanDate}T${alarmTime}`,
+          `DTEND:${cleanDate}T${alarmTime}`,
+          `SUMMARY:${m.title}`,
+          `DESCRIPTION:${m.desc}`,
+          'BEGIN:VALARM',
+          'TRIGGER:-PT15M',
+          'ACTION:DISPLAY',
+          `DESCRIPTION:${m.title}`,
+          'END:VALARM',
+          'END:VEVENT'
+        );
+      });
+
+      icsLines.push('END:VCALENDAR');
+
+      const blob = new Blob([icsLines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Fiqiher_Journey_Jadwal_Des_Mei.ics';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('File kalender Fiqiher_Journey (.ics) berhasil diunduh!');
+    }
+
+    function openReminderSyncModal() {
+      const lines = [
+        'DAFTAR 15 PENGINGAT FIQIHER JOURNEY (SINKRON APLIKASI)',
+        'Target Lulus: Maksimal Mei 2027 • Metode R&D ADDIE',
+        '====================================================\n'
+      ];
+      SCHEDULED_MILESTONES.forEach((m, idx) => {
+        lines.push(`${idx + 1}. [${m.date}] ${m.title}`);
+        lines.push(`   Detail: ${m.desc}`);
+      });
+      document.getElementById('reminder-sync-textarea').value = lines.join('\n');
+      openModal('reminder-sync-modal');
+    }
+
+    function copyReminderSyncText() {
+      const ta = document.getElementById('reminder-sync-textarea');
+      ta.select();
+      ta.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('Daftar 15 pengingat Fiqiher Journey berhasil disalin!');
+      } catch (e) {
+        showToast('Silakan salin teks secara manual.', 'info');
+      }
+    }
+
+    // Countdown Timer toward 28 May 2027
+    function updateCountdown() {
+      const now = new Date();
+      const targetDate = new Date('2027-05-28T09:00:00+07:00');
+      const diff = targetDate - now;
+
+      const options = { day: 'numeric', month: 'short', year: 'numeric' };
+      const dateStr = now.toLocaleDateString('id-ID', options);
+      const badgeEl = document.getElementById('current-date-badge');
+      if (badgeEl) badgeEl.textContent = `${dateStr}`;
+
+      const days = diff > 0 ? Math.floor(diff / (1000 * 60 * 60 * 24)) : 0;
+      const hours = diff > 0 ? Math.floor((diff / (1000 * 60 * 60)) % 24) : 0;
+      const mins = diff > 0 ? Math.floor((diff / 1000 / 60) % 60) : 0;
+      const secs = diff > 0 ? Math.floor((diff / 1000) % 60) : 0;
+
+      const dStr = String(days).padStart(3, '0');
+      const hStr = String(hours).padStart(2, '0');
+      const mStr = String(mins).padStart(2, '0');
+      const sStr = String(secs).padStart(2, '0');
+
+      document.getElementById('cd-days').textContent = dStr;
+      document.getElementById('cd-hours').textContent = hStr;
+      document.getElementById('cd-mins').textContent = mStr;
+      document.getElementById('cd-secs').textContent = sStr;
+
+      const wd = document.getElementById('w-cd-days');
+      if (wd) {
+        wd.textContent = dStr;
+        document.getElementById('w-cd-hours').textContent = hStr;
+        document.getElementById('w-cd-mins').textContent = mStr;
+        document.getElementById('w-cd-secs').textContent = sStr;
+      }
+    }
+
+    // Calculate Progress Stats
+    function getStats() {
+      let totalTasks = 0;
+      let completedTasks = 0;
+
+      const monthStats = appState.months.map(m => {
+        let mTotal = 0;
+        let mDone = 0;
+        m.weeks.forEach(w => {
+          w.tasks.forEach(t => {
+            mTotal++;
+            totalTasks++;
+            if (t.completed) {
+              mDone++;
+              completedTasks++;
+            }
+          });
+        });
+        const pct = mTotal === 0 ? 0 : Math.round((mDone / mTotal) * 100);
+        return { id: m.id, total: mTotal, done: mDone, percent: pct };
+      });
+
+      const overallPercent = totalTasks === 0 ? 0 : Math.round((completedTasks / totalTasks) * 100);
+      return { totalTasks, completedTasks, overallPercent, monthStats };
+    }
+
+    function updateOverallUI() {
+      const stats = getStats();
+      document.getElementById('overall-count').textContent = `${stats.completedTasks}/${stats.totalTasks} Tugas`;
+      document.getElementById('overall-percent').textContent = `${stats.overallPercent}%`;
+      document.getElementById('overall-bar').style.width = `${stats.overallPercent}%`;
+
+      const quoteEl = document.getElementById('motivation-quote');
+      if (stats.overallPercent === 0) {
+        quoteEl.textContent = '“Mulai dari centang pertama hari ini! Aplikasi Fiqiher sudah jadi, saatnya tuntaskan naskahnya.”';
+      } else if (stats.overallPercent < 30) {
+        quoteEl.textContent = '“Awal yang solid! Kunci Bab I–III dengan disiplin 10 hari per bab menuju Sempro Januari.”';
+      } else if (stats.overallPercent < 60) {
+        quoteEl.textContent = '“Setengah jalan terlampaui! Validasi ahli dan uji coba mahasiswa PAI semakin dekat.”';
+      } else if (stats.overallPercent < 100) {
+        quoteEl.textContent = '“Garis finis Sidang Munaqasyah Mei sudah di depan mata! Pertahankan ritme terbaikmu.”';
+      } else {
+        quoteEl.textContent = '“Alhamdulillah 100% Tuntas! Selamat menempuh Sidang Munaqasyah dan meraih gelar Sarjana Pendidikan!”';
+        if (!appState.celebrated100) {
+          appState.celebrated100 = true;
+          saveState();
+          triggerConfetti();
+        }
+      }
+
+      if (stats.overallPercent < 100 && appState.celebrated100) {
+        appState.celebrated100 = false;
+        saveState();
+      }
+    }
+
+    function triggerConfetti() {
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 90,
+          spread: 70,
+          origin: { y: 0.6 },
+          colors: ['#5C856B', '#C29238', '#A3C0AC', '#DEC285']
+        });
+      }
+    }
+
+    // Tab Navigation
+    function switchTab(tabName) {
+      appState.activeTab = tabName;
+      saveState();
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-sage-700', 'text-white', 'shadow-xs', 'font-bold');
+        btn.classList.add('text-ink-700', 'hover:bg-sage-50', 'font-semibold');
+      });
+      const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-ink-700', 'hover:bg-sage-50', 'font-semibold');
+        activeBtn.classList.add('bg-sage-700', 'text-white', 'shadow-xs', 'font-bold');
+      }
+
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+      const activePanel = document.getElementById(`panel-${tabName}`);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      if (tabName === 'roadmap') {
+        renderRoadmap();
+        renderChecklist();
+      }
+      if (tabName === 'sprint') renderSprints();
+      if (tabName === 'calculator') renderCalculator();
+      if (tabName === 'bimbingan') renderBimbingan();
+      if (tabName === 'vault') renderVault();
+    }
+
+    function jumpToMonthChecklist(monthId) {
+      appState.selectedMonthFilter = monthId;
+      saveState();
+      renderChecklist();
+      const anchor = document.getElementById('checklist-anchor');
+      if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // Render Tab 1: Roadmap ADDIE
+    function renderRoadmap() {
+      const stats = getStats();
+      const grid = document.getElementById('roadmap-grid');
+      const tableBody = document.getElementById('roadmap-table-body');
+
+      grid.innerHTML = '';
+      tableBody.innerHTML = '';
+
+      appState.months.forEach((m, idx) => {
+        const mStat = stats.monthStats[idx];
+        const isDone = mStat.percent === 100;
+        const isGold = m.badgeColor === 'gold';
+
+        const card = document.createElement('div');
+        card.onclick = () => jumpToMonthChecklist(m.id);
+        card.className = `group bg-white rounded-2xl p-5 border transition-all duration-200 cursor-pointer flex flex-col justify-between shadow-card hover:shadow-soft hover:-translate-y-0.5 ${
+          isDone ? 'border-sage-500 bg-sage-50/40' : 'border-sage-200 hover:border-sage-400'
+        }`;
+
+        card.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg ${
+                isGold ? 'bg-gold-100 text-gold-600 border border-gold-300' : 'bg-sage-100 text-sage-900 border border-sage-300'
+              }">
+                Bulan ${m.monthNumber} • ${m.name}
+              </span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${
+                isDone ? 'bg-sage-700 text-white' : 'bg-cream-100 text-ink-800 border border-sage-200'
+              }">
+                ${m.addiePhase}
+              </span>
+            </div>
+
+            <div>
+              <h3 class="font-display font-bold text-base text-ink-900 group-hover:text-sage-700 transition leading-snug">
+                ${m.mainTarget}
+              </h3>
+              <div class="mt-2.5 flex items-start gap-2 text-xs text-ink-700 bg-cream-50 p-3 rounded-xl border border-sage-200/80">
+                <i data-lucide="smartphone" class="w-4 h-4 text-gold-600 shrink-0 mt-0.5"></i>
+                <div>
+                  <span class="font-bold text-ink-900 block">Status Aplikasi Fiqiher:</span>
+                  <span class="leading-relaxed">${m.productStatus}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-sage-100">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="font-semibold text-ink-600">${mStat.done}/${mStat.total} Tugas Selesai</span>
+              <span class="font-mono font-bold ${isDone ? 'text-sage-700' : 'text-ink-900'}">${mStat.percent}%</span>
+            </div>
+            <div class="w-full h-2.5 bg-cream-200 rounded-full overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-500 ${isDone ? 'bg-sage-700' : 'bg-sage-600'}" style="width: ${mStat.percent}%"></div>
+            </div>
+            <div class="mt-2.5 flex items-center justify-end text-xs font-bold text-sage-700 group-hover:text-sage-900">
+              <span>Lihat Checklist Mingguan</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5 ml-1 transition-transform group-hover:translate-x-0.5"></i>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+
+        const tr = document.createElement('tr');
+        tr.onclick = () => jumpToMonthChecklist(m.id);
+        tr.className = 'hover:bg-sage-50/70 transition cursor-pointer';
+        tr.innerHTML = `
+          <td class="py-3.5 px-4 font-bold text-ink-900 whitespace-nowrap">${m.name}</td>
+          <td class="py-3.5 px-4 whitespace-nowrap">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-sage-100 text-sage-900">${m.addiePhase}</span>
+          </td>
+          <td class="py-3.5 px-4 text-ink-900 font-medium">${m.mainTarget}</td>
+          <td class="py-3.5 px-4 text-ink-700">${m.productStatus}</td>
+          <td class="py-3.5 px-4 text-right whitespace-nowrap">
+            <span class="font-mono inline-flex items-center gap-1 font-bold text-xs px-2.5 py-1 rounded-full ${
+              isDone ? 'bg-sage-700 text-white' : 'bg-cream-100 text-ink-900 border border-sage-200'
+            }">
+              ${mStat.percent}%
+            </span>
+          </td>
+        `;
+        tableBody.appendChild(tr);
+      });
+
+      lucide.createIcons();
+    }
+
+    // Render Checklist Mingguan
+    function renderChecklist() {
+      const filterBar = document.getElementById('month-filter-bar');
+      const container = document.getElementById('checklist-container');
+      const statusFilter = document.getElementById('status-filter').value;
+      const stats = getStats();
+
+      const pills = [
+        { id: 'all', label: 'Semua Bulan (6)' },
+        ...appState.months.map((m, i) => ({
+          id: m.id,
+          label: `${m.name} (${stats.monthStats[i].done}/${stats.monthStats[i].total})`
+        }))
+      ];
+
+      filterBar.innerHTML = pills.map(p => {
+        const active = appState.selectedMonthFilter === p.id;
+        return `
+          <button onclick="setMonthFilter('${p.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer ${
+            active
+              ? 'bg-sage-700 text-white shadow-xs'
+              : 'bg-cream-50 text-ink-700 hover:bg-sage-100 border border-sage-200'
+          }">
+            ${p.label}
+          </button>
+        `;
+      }).join('');
+
+      const filteredMonths = appState.selectedMonthFilter === 'all'
+        ? appState.months
+        : appState.months.filter(m => m.id === appState.selectedMonthFilter);
+
+      container.innerHTML = '';
+
+      filteredMonths.forEach(m => {
+        const mIdx = appState.months.findIndex(item => item.id === m.id);
+        const mStat = stats.monthStats[mIdx];
+
+        const monthSection = document.createElement('div');
+        monthSection.className = 'bg-white rounded-3xl border border-sage-200 shadow-card overflow-hidden';
+
+        let weeksHTML = '';
+        let visibleTaskCount = 0;
+
+        m.weeks.forEach((w, wIdx) => {
+          const filteredTasks = w.tasks.filter(t => {
+            if (statusFilter === 'completed') return t.completed;
+            if (statusFilter === 'pending') return !t.completed;
+            return true;
+          });
+
+          if (filteredTasks.length === 0) return;
+          visibleTaskCount += filteredTasks.length;
+
+          const tasksHTML = filteredTasks.map(t => {
+            const hasNote = t.note && t.note.trim().length > 0;
+            const dueBadge = t.dueDate
+              ? `<span class="font-mono inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-md bg-sage-100 text-sage-900 border border-sage-300 mr-2 align-baseline"><i data-lucide="calendar" class="w-3 h-3 text-sage-700"></i>${escapeHTML(t.dueDate)}</span>`
+              : '';
+            return `
+              <div class="group flex items-start gap-3.5 p-4 rounded-2xl border transition-all ${
+                t.completed
+                  ? 'bg-sage-50/70 border-sage-200'
+                  : 'bg-cream-50/60 hover:bg-white border-sage-200/80 hover:border-sage-400'
+              }">
+                <input
+                  type="checkbox"
+                  class="task-checkbox mt-0.5"
+                  ${t.completed ? 'checked' : ''}
+                  onchange="toggleTask('${m.id}', ${wIdx}, '${t.id}')"
+                />
+
+                <div class="flex-1 min-w-0 space-y-2">
+                  <label onclick="toggleTask('${m.id}', ${wIdx}, '${t.id}')" class="block text-sm sm:text-[15px] leading-relaxed cursor-pointer select-none ${
+                    t.completed ? 'line-through text-ink-600' : 'text-ink-900 font-medium'
+                  }">
+                    ${dueBadge}${escapeHTML(t.text)}
+                  </label>
+
+                  ${hasNote ? `
+                    <div class="inline-flex items-start gap-1.5 text-xs bg-gold-50 text-ink-900 px-3 py-1.5 rounded-lg border border-gold-300 max-w-full">
+                      <i data-lucide="sticky-note" class="w-3.5 h-3.5 text-gold-600 shrink-0 mt-0.5"></i>
+                      <span class="break-words font-medium">${escapeHTML(t.note)}</span>
+                    </div>
+                  ` : ''}
+                </div>
+
+                <div class="flex items-center gap-1 shrink-0">
+                  <button
+                    onclick="openNoteModal('${m.id}', ${wIdx}, '${t.id}')"
+                    class="p-2 rounded-lg text-xs transition cursor-pointer ${
+                      hasNote
+                        ? 'bg-gold-100 text-gold-600 hover:bg-gold-200'
+                        : 'text-ink-600 hover:text-ink-900 hover:bg-sage-100'
+                    }"
+                    title="${hasNote ? 'Edit Catatan' : 'Tambah Catatan'}"
+                  >
+                    <i data-lucide="message-square-plus" class="w-4 h-4"></i>
+                  </button>
+                  ${t.isCustom ? `
+                    <button
+                      onclick="deleteCustomTask('${m.id}', ${wIdx}, '${t.id}')"
+                      class="p-2 rounded-lg text-ink-600 hover:text-red-600 hover:bg-red-50 transition cursor-pointer"
+                      title="Hapus Tugas Kustom"
+                    >
+                      <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          weeksHTML += `
+            <div class="space-y-3">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-gold-500 shrink-0"></span>
+                <h4 class="font-display text-sm sm:text-base font-bold text-ink-900">${escapeHTML(w.title)}</h4>
+              </div>
+              <div class="space-y-2.5 pl-0 sm:pl-4">
+                ${tasksHTML}
+              </div>
+            </div>
+          `;
+        });
+
+        if (visibleTaskCount === 0) {
+          weeksHTML = `
+            <div class="text-center py-6 text-sm text-ink-600 bg-cream-50 rounded-2xl border border-dashed border-sage-300">
+              Tidak ada tugas pada filter status ini untuk bulan ${m.name}.
+            </div>
+          `;
+        }
+
+        monthSection.innerHTML = `
+          <div class="px-5 py-4 bg-gradient-to-r from-sage-50 to-cream-50 border-b border-sage-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-sage-700 text-white">
+                  ${m.addiePhase}
+                </span>
+                <span class="font-mono text-xs font-bold text-gold-600">${mStat.done}/${mStat.total} Selesai (${mStat.percent}%)</span>
+              </div>
+              <h3 class="font-display text-base sm:text-lg font-extrabold text-ink-900 mt-1.5">${m.fullTitle}</h3>
+            </div>
+            <div class="w-full sm:w-36 h-2.5 bg-cream-200 rounded-full overflow-hidden shrink-0 border border-sage-200">
+              <div class="h-full bg-sage-700 rounded-full transition-all duration-300" style="width: ${mStat.percent}%"></div>
+            </div>
+          </div>
+
+          <div class="p-5 space-y-6">
+            ${weeksHTML}
+          </div>
+        `;
+
+        container.appendChild(monthSection);
+      });
+
+      lucide.createIcons();
+    }
+
+    function setMonthFilter(monthId) {
+      appState.selectedMonthFilter = monthId;
+      saveState();
+      renderChecklist();
+    }
+
+    function toggleTask(monthId, weekIdx, taskId) {
+      const month = appState.months.find(m => m.id === monthId);
+      if (!month) return;
+      const task = month.weeks[weekIdx].tasks.find(t => t.id === taskId);
+      if (!task) return;
+
+      task.completed = !task.completed;
+      saveState();
+      updateOverallUI();
+      renderRoadmap();
+      renderChecklist();
+
+      if (task.completed) {
+        showToast('Tugas ditandai selesai! Terus melaju menuju Mei.');
+      }
+    }
+
+    // Custom Task Modal Handlers
+    function openAddTaskModal() {
+      if (appState.selectedMonthFilter !== 'all') {
+        document.getElementById('new-task-month').value = appState.selectedMonthFilter;
+      }
+      document.getElementById('new-task-text').value = '';
+      openModal('add-task-modal');
+    }
+
+    function handleAddCustomTask(e) {
+      e.preventDefault();
+      const monthId = document.getElementById('new-task-month').value;
+      const weekTitle = document.getElementById('new-task-week').value.trim();
+      const text = document.getElementById('new-task-text').value.trim();
+
+      if (!text) return;
+
+      const month = appState.months.find(m => m.id === monthId);
+      if (!month) return;
+
+      let targetWeek = month.weeks.find(w => w.title.toLowerCase() === weekTitle.toLowerCase());
+      if (!targetWeek) {
+        targetWeek = { title: weekTitle || 'Tugas Tambahan', tasks: [] };
+        month.weeks.push(targetWeek);
+      }
+
+      targetWeek.tasks.push({
+        id: 'custom_' + Date.now(),
+        text: text,
+        completed: false,
+        note: '',
+        isCustom: true
+      });
+
+      saveState();
+      updateOverallUI();
+      renderChecklist();
+      closeModal('add-task-modal');
+      showToast('Tugas baru berhasil ditambahkan!');
+    }
+
+    function deleteCustomTask(monthId, weekIdx, taskId) {
+      const month = appState.months.find(m => m.id === monthId);
+      if (!month) return;
+      month.weeks[weekIdx].tasks = month.weeks[weekIdx].tasks.filter(t => t.id !== taskId);
+      if (month.weeks[weekIdx].tasks.length === 0) {
+        month.weeks.splice(weekIdx, 1);
+      }
+      saveState();
+      updateOverallUI();
+      renderChecklist();
+      showToast('Tugas kustom dihapus.');
+    }
+
+    // Note Modal Handlers
+    let currentEditingNoteRef = null;
+
+    function openNoteModal(monthId, weekIdx, taskId) {
+      const month = appState.months.find(m => m.id === monthId);
+      if (!month) return;
+      const task = month.weeks[weekIdx].tasks.find(t => t.id === taskId);
+      if (!task) return;
+
+      currentEditingNoteRef = { monthId, weekIdx, taskId };
+      document.getElementById('note-task-preview').textContent = task.text;
+      document.getElementById('note-task-content').value = task.note || '';
+      openModal('note-modal');
+    }
+
+    function handleSaveNote(e) {
+      e.preventDefault();
+      if (!currentEditingNoteRef) return;
+      const { monthId, weekIdx, taskId } = currentEditingNoteRef;
+      const month = appState.months.find(m => m.id === monthId);
+      const task = month.weeks[weekIdx].tasks.find(t => t.id === taskId);
+      task.note = document.getElementById('note-task-content').value.trim();
+
+      saveState();
+      renderChecklist();
+      closeModal('note-modal');
+      showToast('Catatan pribadi berhasil disimpan.');
+    }
+
+    // Render Tab 2: Sprint Tracker 10 Hari per Bab
+    function renderSprints() {
+      const grid = document.getElementById('sprint-grid');
+      grid.innerHTML = '';
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      appState.sprints.forEach((sp, idx) => {
+        let statusBadge = '';
+        let dateInfoHTML = '';
+        let actionButtonsHTML = '';
+
+        if (sp.status === 'done') {
+          statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sage-700 text-white">Selesai & Diajukan</span>`;
+          const startObj = sp.startDate ? new Date(sp.startDate) : null;
+          const startStr = startObj ? startObj.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '-';
+          dateInfoHTML = `
+            <div class="p-3 rounded-xl bg-sage-50 border border-sage-200 text-xs text-ink-800 space-y-1">
+              <div class="flex justify-between">
+                <span>Mulai Sprint:</span>
+                <span class="font-mono font-bold">${startStr}</span>
+              </div>
+              <div class="text-sage-700 font-bold flex items-center gap-1 pt-1">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-sage-700"></i>
+                <span>Target 10 hari tercapai!</span>
+              </div>
+            </div>
+          `;
+          actionButtonsHTML = `
+            <button onclick="resetSprint(${idx})" class="w-full py-2.5 px-3 rounded-xl text-xs font-bold bg-cream-100 hover:bg-cream-200 text-ink-800 border border-sage-200 transition cursor-pointer">
+              Atur Ulang Sprint
+            </button>
+          `;
+        } else if (sp.status === 'active' && sp.startDate) {
+          const start = new Date(sp.startDate);
+          start.setHours(0, 0, 0, 0);
+          const deadline = new Date(start);
+          deadline.setDate(deadline.getDate() + 10);
+
+          const diffDays = Math.ceil((deadline - today) / (1000 * 60 * 60 * 24));
+          const isOverdue = diffDays < 0;
+
+          statusBadge = isOverdue
+            ? `<span class="font-mono px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-700">Lewat ${Math.abs(diffDays)} Hari</span>`
+            : `<span class="font-mono px-2.5 py-0.5 rounded-full text-xs font-bold bg-gold-100 text-gold-600 border border-gold-300">Sisa ${diffDays} Hari</span>`;
+
+          const startStr = start.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+          const endStr = deadline.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+
+          dateInfoHTML = `
+            <div class="p-3 rounded-xl ${isOverdue ? 'bg-red-50 border-red-200' : 'bg-gold-50 border-gold-300'} border text-xs space-y-2">
+              <div class="flex justify-between text-ink-800">
+                <span>Mulai: <strong class="font-mono">${startStr}</strong></span>
+                <span>Batas: <strong class="font-mono">${endStr}</strong></span>
+              </div>
+              <div class="w-full h-2 bg-white rounded-full overflow-hidden">
+                <div class="h-full ${isOverdue ? 'bg-red-500' : 'bg-gold-500'} rounded-full" style="width: ${Math.min(100, Math.max(10, ((10 - diffDays) / 10) * 100))}%"></div>
+              </div>
+            </div>
+          `;
+
+          actionButtonsHTML = `
+            <div class="flex gap-2">
+              <button onclick="completeSprint(${idx})" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold bg-sage-700 hover:bg-sage-800 text-white transition cursor-pointer">
+                Tandai Selesai
+              </button>
+              <button onclick="resetSprint(${idx})" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-cream-100 hover:bg-cream-200 text-ink-700 border border-sage-200 transition cursor-pointer" title="Reset">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              </button>
+            </div>
+          `;
+        } else {
+          statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cream-100 text-ink-600 border border-sage-200">Belum Dimulai</span>`;
+          const defaultTodayISO = new Date().toISOString().split('T')[0];
+          dateInfoHTML = `
+            <div class="space-y-1.5">
+              <label class="block text-xs font-bold text-ink-700">Pilih Tanggal Mulai Sprint:</label>
+              <input type="date" id="sprint-date-${idx}" value="${defaultTodayISO}" class="font-mono w-full px-3 py-2 rounded-xl text-xs bg-cream-50 border border-sage-300 text-ink-900 focus:outline-none focus:border-sage-600" />
+            </div>
+          `;
+          actionButtonsHTML = `
+            <button onclick="startSprint(${idx})" class="w-full py-2.5 px-3 rounded-xl text-xs font-bold bg-sage-700 hover:bg-sage-800 text-white transition flex items-center justify-center gap-1.5 cursor-pointer">
+              <i data-lucide="play" class="w-3.5 h-3.5"></i>
+              <span>Mulai Sprint 10 Hari</span>
+            </button>
+          `;
+        }
+
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl p-5 border border-sage-200 bg-cream-50/50 flex flex-col justify-between space-y-4';
+        card.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-ink-600 uppercase tracking-wider">Target 10 Hari</span>
+              ${statusBadge}
+            </div>
+            <h4 class="font-display font-extrabold text-base text-ink-900">${sp.title}</h4>
+            <p class="text-sm text-ink-700 leading-relaxed">${sp.desc}</p>
+          </div>
+
+          <div class="space-y-3">
+            ${dateInfoHTML}
+            ${actionButtonsHTML}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      lucide.createIcons();
+    }
+
+    function startSprint(idx) {
+      const dateInput = document.getElementById(`sprint-date-${idx}`);
+      const selectedDate = dateInput && dateInput.value ? dateInput.value : new Date().toISOString().split('T')[0];
+      appState.sprints[idx].startDate = selectedDate;
+      appState.sprints[idx].status = 'active';
+      saveState();
+      renderSprints();
+      showToast(`Sprint 10 hari untuk ${appState.sprints[idx].title} dimulai!`);
+    }
+
+    function completeSprint(idx) {
+      appState.sprints[idx].status = 'done';
+      saveState();
+      renderSprints();
+      showToast(`Luar biasa! ${appState.sprints[idx].title} selesai tepat waktu!`);
+    }
+
+    function resetSprint(idx) {
+      appState.sprints[idx].startDate = '';
+      appState.sprints[idx].status = 'idle';
+      saveState();
+      renderSprints();
+    }
+
+    // =========================================================
+    // TAB 3: KALKULATOR VALIDASI & KEPRAKTISAN (BAB IV)
+    // =========================================================
+    function getEligibilityCategory(percent, isPracticality = false) {
+      if (percent >= 81) return { label: isPracticality ? 'Sangat Praktis' : 'Sangat Layak', color: 'bg-sage-700 text-white' };
+      if (percent >= 61) return { label: isPracticality ? 'Praktis' : 'Layak', color: 'bg-sage-100 text-sage-900 border border-sage-300' };
+      if (percent >= 41) return { label: isPracticality ? 'Cukup Praktis' : 'Cukup Layak', color: 'bg-gold-100 text-gold-600 border border-gold-300' };
+      return { label: isPracticality ? 'Kurang Praktis' : 'Kurang Layak', color: 'bg-red-100 text-red-700 border border-red-200' };
+    }
+
+    function updateLikertScale() {
+      const val = parseInt(document.getElementById('likert-scale-select').value, 10) || 4;
+      appState.calculator.scale = val;
+      saveState();
+      renderCalculator();
+    }
+
+    function handleCalcInputChange(key, field, value) {
+      const num = Math.max(0, parseInt(value, 10) || 0);
+      appState.calculator[key][field] = num;
+      saveState();
+      renderCalculator();
+    }
+
+    function renderCalculator() {
+      const grid = document.getElementById('calculator-grid');
+      const scaleSelect = document.getElementById('likert-scale-select');
+      if (!grid || !scaleSelect) return;
+
+      const scale = appState.calculator.scale || 4;
+      scaleSelect.value = String(scale);
+
+      const c = appState.calculator;
+
+      const maxMateri = c.materi.items * scale;
+      const pctMateri = maxMateri > 0 ? ((c.materi.score / maxMateri) * 100).toFixed(2) : '0.00';
+      const catMateri = getEligibilityCategory(parseFloat(pctMateri), false);
+
+      const maxMedia = c.media.items * scale;
+      const pctMedia = maxMedia > 0 ? ((c.media.score / maxMedia) * 100).toFixed(2) : '0.00';
+      const catMedia = getEligibilityCategory(parseFloat(pctMedia), false);
+
+      const maxMhs = c.mahasiswa.items * c.mahasiswa.respondents * scale;
+      const pctMhs = maxMhs > 0 ? ((c.mahasiswa.score / maxMhs) * 100).toFixed(2) : '0.00';
+      const catMhs = getEligibilityCategory(parseFloat(pctMhs), true);
+
+      grid.innerHTML = `
+        <!-- Card 1: Ahli Materi -->
+        <div class="bg-white rounded-3xl p-5 border border-sage-200 shadow-card flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-sage-100 text-sage-900">Instrumen 1</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${catMateri.color}">${catMateri.label}</span>
+            </div>
+            <div>
+              <h3 class="font-display font-extrabold text-base text-ink-900">Validasi Ahli Materi Fiqih</h3>
+              <p class="text-xs text-ink-600 mt-0.5">1 Dosen Ahli Materi (Skala 1–${scale})</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <div>
+                <label class="block text-xs font-bold text-ink-800 mb-1">Jumlah Butir</label>
+                <input type="number" min="1" value="${c.materi.items}" onchange="handleCalcInputChange('materi', 'items', this.value)" class="font-mono w-full px-3 py-2 rounded-xl text-sm font-bold bg-cream-50 border border-sage-300 text-ink-900" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-ink-800 mb-1">Total Skor Ahli</label>
+                <input type="number" min="0" value="${c.materi.score}" onchange="handleCalcInputChange('materi', 'score', this.value)" class="font-mono w-full px-3 py-2 rounded-xl text-sm font-bold bg-cream-50 border border-sage-300 text-ink-900" />
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-sage-50 border border-sage-200 space-y-1">
+            <div class="flex justify-between text-xs text-ink-700">
+              <span>Skor Maksimal:</span>
+              <strong class="font-mono text-ink-900">${maxMateri}</strong>
+            </div>
+            <div class="flex justify-between items-baseline pt-1 border-t border-sage-200">
+              <span class="text-xs font-bold text-ink-800">Persentase Kelayakan:</span>
+              <span class="font-mono text-xl font-extrabold text-sage-800">${pctMateri}%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Ahli Media -->
+        <div class="bg-white rounded-3xl p-5 border border-sage-200 shadow-card flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-gold-100 text-gold-600">Instrumen 2</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${catMedia.color}">${catMedia.label}</span>
+            </div>
+            <div>
+              <h3 class="font-display font-extrabold text-base text-ink-900">Validasi Ahli Media</h3>
+              <p class="text-xs text-ink-600 mt-0.5">1 Dosen Ahli Media (Skala 1–${scale})</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <div>
+                <label class="block text-xs font-bold text-ink-800 mb-1">Jumlah Butir</label>
+                <input type="number" min="1" value="${c.media.items}" onchange="handleCalcInputChange('media', 'items', this.value)" class="font-mono w-full px-3 py-2 rounded-xl text-sm font-bold bg-cream-50 border border-sage-300 text-ink-900" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-ink-800 mb-1">Total Skor Ahli</label>
+                <input type="number" min="0" value="${c.media.score}" onchange="handleCalcInputChange('media', 'score', this.value)" class="font-mono w-full px-3 py-2 rounded-xl text-sm font-bold bg-cream-50 border border-sage-300 text-ink-900" />
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-gold-50 border border-gold-200 space-y-1">
+            <div class="flex justify-between text-xs text-ink-700">
+              <span>Skor Maksimal:</span>
+              <strong class="font-mono text-ink-900">${maxMedia}</strong>
+            </div>
+            <div class="flex justify-between items-baseline pt-1 border-t border-gold-200">
+              <span class="text-xs font-bold text-ink-800">Persentase Kelayakan:</span>
+              <span class="font-mono text-xl font-extrabold text-gold-600">${pctMedia}%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Respon Mahasiswa PAI -->
+        <div class="bg-white rounded-3xl p-5 border border-sage-200 shadow-card flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-sage-100 text-sage-900">Instrumen 3</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${catMhs.color}">${catMhs.label}</span>
+            </div>
+            <div>
+              <h3 class="font-display font-extrabold text-base text-ink-900">Kepraktisan Mahasiswa PAI</h3>
+              <p class="text-xs text-ink-600 mt-0.5">Uji Coba Terbatas 25–30 Mahasiswa</p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 pt-1">
+              <div>
+                <label class="block text-[11px] font-bold text-ink-800 mb-1">Responden</label>
+                <input type="number" min="1" value="${c.mahasiswa.respondents}" onchange="handleCalcInputChange('mahasiswa', 'respondents', this.value)" class="font-mono w-full px-2.5 py-2 rounded-xl text-sm font-bold bg-cream-50 border border-sage-300 text-ink-900" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-ink-800 mb-1">Butir Soal</label>
+                <input type="number" min="1" value="${c.mahasiswa.items}" onchange="handleCalcInputChange('mahasiswa', 'items', this.value)" class="font-mono w-full px-2.5 py-2 rounded-xl text-sm font-bold bg-cream-50 border border-sage-300 text-ink-900" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-ink-800 mb-1">Total Skor</label>
+                <input type="number" min="0" value="${c.mahasiswa.score}" onchange="handleCalcInputChange('mahasiswa', 'score', this.value)" class="font-mono w-full px-2.5 py-2 rounded-xl text-sm font-bold bg-cream-50 border border-sage-300 text-ink-900" />
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-sage-50 border border-sage-200 space-y-1">
+            <div class="flex justify-between text-xs text-ink-700">
+              <span>Skor Maksimal (${c.mahasiswa.respondents} × ${c.mahasiswa.items} × ${scale}):</span>
+              <strong class="font-mono text-ink-900">${maxMhs}</strong>
+            </div>
+            <div class="flex justify-between items-baseline pt-1 border-t border-sage-200">
+              <span class="text-xs font-bold text-ink-800">Persentase Kepraktisan:</span>
+              <span class="font-mono text-xl font-extrabold text-sage-800">${pctMhs}%</span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const avgValidasi = ((parseFloat(pctMateri) + parseFloat(pctMedia)) / 2).toFixed(2);
+      const catAvg = getEligibilityCategory(parseFloat(avgValidasi), false);
+
+      const narrative = [
+        `Berdasarkan hasil uji validasi dan uji coba terbatas pengembangan aplikasi web Fiqiher menggunakan skala Likert 1–${scale}, diperoleh rekapitulasi data sebagai berikut:`,
+        `1. Validasi Ahli Materi Fiqih memperoleh total skor ${c.materi.score} dari skor maksimal ${maxMateri} (${c.materi.items} butir pernyataan), sehingga mencapai persentase kelayakan sebesar ${pctMateri}% dengan kategori "${catMateri.label}".`,
+        `2. Validasi Ahli Media Pembelajaran memperoleh total skor ${c.media.score} dari skor maksimal ${maxMedia} (${c.media.items} butir pernyataan), sehingga mencapai persentase kelayakan sebesar ${pctMedia}% dengan kategori "${catMedia.label}".`,
+        `3. Rata-rata gabungan validasi ahli materi dan ahli media mencapai ${avgValidasi}% dengan kategori "${catAvg.label}", yang menunjukkan bahwa aplikasi web Fiqiher telah valid dan layak diujicobakan secara empiris.`,
+        `4. Uji coba terbatas terhadap ${c.mahasiswa.respondents} mahasiswa Pendidikan Agama Islam (PAI) pada ${c.mahasiswa.items} butir pernyataan memperoleh total skor ${c.mahasiswa.score} dari skor maksimal ${maxMhs}, sehingga mencapai persentase kepraktisan sebesar ${pctMhs}% dengan kategori "${catMhs.label}".`
+      ].join('\n\n');
+
+      document.getElementById('bab4-narrative-output').value = narrative;
+    }
+
+    function copyBab4Narrative() {
+      const ta = document.getElementById('bab4-narrative-output');
+      ta.select();
+      ta.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('Draf narasi analisis Bab IV berhasil disalin!');
+      } catch (e) {
+        showToast('Silakan salin teks secara manual.', 'info');
+      }
+    }
+
+    // =========================================================
+    // TAB 4: LOG BIMBINGAN & RIWAYAT REVISI DOSEN
+    // =========================================================
+    function openBimbinganModal() {
+      document.getElementById('bim-date').value = new Date().toISOString().split('T')[0];
+      document.getElementById('bim-topic').value = '';
+      document.getElementById('bim-notes').value = '';
+      document.getElementById('bim-status').value = 'Belum Dikerjakan';
+      openModal('bimbingan-modal');
+    }
+
+    function handleSaveBimbingan(e) {
+      e.preventDefault();
+      const entry = {
+        id: 'bim_' + Date.now(),
+        date: document.getElementById('bim-date').value,
+        topic: document.getElementById('bim-topic').value.trim(),
+        notes: document.getElementById('bim-notes').value.trim(),
+        status: document.getElementById('bim-status').value
+      };
+      appState.bimbingan.unshift(entry);
+      saveState();
+      renderBimbingan();
+      closeModal('bimbingan-modal');
+      showToast('Catatan bimbingan berhasil disimpan!');
+    }
+
+    function updateBimbinganStatus(id, newStatus) {
+      const item = appState.bimbingan.find(b => b.id === id);
+      if (!item) return;
+      item.status = newStatus;
+      saveState();
+      renderBimbingan();
+      showToast(`Status revisi diubah menjadi: ${newStatus}`);
+    }
+
+    function deleteBimbingan(id) {
+      appState.bimbingan = appState.bimbingan.filter(b => b.id !== id);
+      saveState();
+      renderBimbingan();
+      showToast('Log bimbingan dihapus.');
+    }
+
+    function renderBimbingan() {
+      const statsBar = document.getElementById('bimbingan-stats-bar');
+      const list = document.getElementById('bimbingan-list');
+      if (!statsBar || !list) return;
+
+      const total = appState.bimbingan.length;
+      const pending = appState.bimbingan.filter(b => b.status !== 'ACC').length;
+      const acc = appState.bimbingan.filter(b => b.status === 'ACC').length;
+
+      statsBar.innerHTML = `
+        <div class="bg-white p-4 rounded-2xl border border-sage-200 shadow-card text-center">
+          <div class="font-mono text-xl sm:text-2xl font-extrabold text-ink-900">${total}</div>
+          <div class="text-xs font-semibold text-ink-600 mt-0.5">Total Sesi</div>
+        </div>
+        <div class="bg-gold-50 p-4 rounded-2xl border border-gold-300 shadow-card text-center">
+          <div class="font-mono text-xl sm:text-2xl font-extrabold text-gold-600">${pending}</div>
+          <div class="text-xs font-semibold text-ink-800 mt-0.5">Perlu Tindak Lanjut</div>
+        </div>
+        <div class="bg-sage-50 p-4 rounded-2xl border border-sage-300 shadow-card text-center">
+          <div class="font-mono text-xl sm:text-2xl font-extrabold text-sage-800">${acc}</div>
+          <div class="text-xs font-semibold text-ink-800 mt-0.5">Sudah ACC</div>
+        </div>
+      `;
+
+      if (appState.bimbingan.length === 0) {
+        list.innerHTML = `
+          <div class="bg-white rounded-3xl p-8 border border-dashed border-sage-300 text-center text-sm text-ink-600">
+            Belum ada catatan bimbingan. Klik tombol <strong>"Catat Bimbingan Baru"</strong> setiap selesai konsultasi dengan dosen.
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = appState.bimbingan.map(b => {
+        const formattedDate = b.date
+          ? new Date(b.date).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })
+          : '-';
+        const badgeStyle =
+          b.status === 'ACC'
+            ? 'bg-sage-700 text-white'
+            : b.status === 'Proses'
+            ? 'bg-gold-100 text-gold-600 border border-gold-300'
+            : 'bg-red-50 text-red-700 border border-red-200';
+
+        return `
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-sage-200 shadow-card flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="space-y-2 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-xs font-bold text-ink-600 flex items-center gap-1">
+                  <i data-lucide="calendar" class="w-3.5 h-3.5 text-sage-700"></i>
+                  ${formattedDate}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${badgeStyle}">${escapeHTML(b.status)}</span>
+              </div>
+              <h4 class="font-display font-extrabold text-base text-ink-900">${escapeHTML(b.topic)}</h4>
+              <p class="text-sm text-ink-800 leading-relaxed bg-cream-50 p-3.5 rounded-xl border border-sage-200/80">
+                ${escapeHTML(b.notes)}
+              </p>
+            </div>
+
+            <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+              <select onchange="updateBimbinganStatus('${b.id}', this.value)" class="px-3 py-2 rounded-xl text-xs font-bold bg-cream-50 border border-sage-300 text-ink-900 cursor-pointer">
+                <option value="Belum Dikerjakan" ${b.status === 'Belum Dikerjakan' ? 'selected' : ''}>Belum Dikerjakan</option>
+                <option value="Proses" ${b.status === 'Proses' ? 'selected' : ''}>Proses</option>
+                <option value="ACC" ${b.status === 'ACC' ? 'selected' : ''}>ACC</option>
+              </select>
+              <button onclick="deleteBimbingan('${b.id}')" class="p-2 rounded-lg text-ink-600 hover:text-red-600 hover:bg-red-50 transition cursor-pointer" title="Hapus Catatan">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    // =========================================================
+    // TAB 5: BRANKAS TAUTAN & PANDUAN DEMO SEMPRO/SIDANG
+    // =========================================================
+    function openAddLinkModal(editId = null) {
+      const titleEl = document.getElementById('link-modal-title');
+      document.getElementById('link-edit-id').value = editId || '';
+
+      if (editId) {
+        const item = appState.links.find(l => l.id === editId);
+        if (item) {
+          titleEl.textContent = 'Edit Tautan Penting';
+          document.getElementById('link-title').value = item.title;
+          document.getElementById('link-url').value = item.url;
+          document.getElementById('link-desc').value = item.desc || '';
+        }
+      } else {
+        titleEl.textContent = 'Tambah Tautan Baru';
+        document.getElementById('link-title').value = '';
+        document.getElementById('link-url').value = '';
+        document.getElementById('link-desc').value = '';
+      }
+      openModal('link-modal');
+    }
+
+    function handleSaveLink(e) {
+      e.preventDefault();
+      const editId = document.getElementById('link-edit-id').value;
+      const title = document.getElementById('link-title').value.trim();
+      const url = document.getElementById('link-url').value.trim();
+      const desc = document.getElementById('link-desc').value.trim();
+
+      if (editId) {
+        const idx = appState.links.findIndex(l => l.id === editId);
+        if (idx !== -1) {
+          appState.links[idx] = { ...appState.links[idx], title, url, desc };
+        }
+      } else {
+        appState.links.push({
+          id: 'lnk_' + Date.now(),
+          title,
+          url,
+          desc
+        });
+      }
+
+      saveState();
+      renderVault();
+      closeModal('link-modal');
+      showToast('Tautan berhasil disimpan ke Brankas!');
+    }
+
+    function copyVaultLink(url) {
+      const temp = document.createElement('textarea');
+      temp.value = url;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('Tautan berhasil disalin ke clipboard!');
+      } catch (e) {
+        showToast('Gagal menyalin tautan.', 'info');
+      }
+      temp.remove();
+    }
+
+    function deleteVaultLink(id) {
+      appState.links = appState.links.filter(l => l.id !== id);
+      saveState();
+      renderVault();
+      showToast('Tautan dihapus dari Brankas.');
+    }
+
+    function toggleDemoStep(id) {
+      appState.demoChecked[id] = !appState.demoChecked[id];
+      saveState();
+      renderVault();
+    }
+
+    function renderVault() {
+      const linksGrid = document.getElementById('vault-links-grid');
+      const demoList = document.getElementById('demo-steps-list');
+      if (!linksGrid || !demoList) return;
+
+      linksGrid.innerHTML = appState.links.map(l => `
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-sage-200 shadow-card flex flex-col justify-between space-y-3">
+          <div class="space-y-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <h4 class="font-display font-extrabold text-base text-ink-900">${escapeHTML(l.title)}</h4>
+              <div class="flex items-center gap-1 shrink-0">
+                <button onclick="openAddLinkModal('${l.id}')" class="p-1.5 rounded-lg text-ink-600 hover:bg-sage-50 hover:text-ink-900 cursor-pointer" title="Edit URL">
+                  <i data-lucide="pencil" class="w-4 h-4"></i>
+                </button>
+                <button onclick="deleteVaultLink('${l.id}')" class="p-1.5 rounded-lg text-ink-600 hover:bg-red-50 hover:text-red-600 cursor-pointer" title="Hapus">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-ink-700 leading-relaxed">${escapeHTML(l.desc || 'Tautan berkas penelitian')}</p>
+            <p class="text-xs font-mono text-ink-700 truncate bg-cream-50 px-3 py-2 rounded-lg border border-sage-200">
+              ${escapeHTML(l.url)}
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2 pt-1">
+            <button onclick="copyVaultLink('${escapeHTML(l.url)}')" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold bg-cream-100 hover:bg-cream-200 text-ink-900 border border-sage-200 transition cursor-pointer">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Salin Tautan</span>
+            </button>
+            <a href="${escapeHTML(l.url)}" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold bg-sage-700 hover:bg-sage-800 text-white transition">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              <span>Buka Tautan</span>
+            </a>
+          </div>
+        </div>
+      `).join('');
+
+      demoList.innerHTML = DEMO_STEPS.map(step => {
+        const checked = !!appState.demoChecked[step.id];
+        return `
+          <div onclick="toggleDemoStep('${step.id}')" class="flex items-start gap-3.5 p-4 rounded-2xl border transition cursor-pointer ${
+            checked ? 'bg-sage-50/80 border-sage-300' : 'bg-cream-50/60 hover:bg-white border-sage-200'
+          }">
+            <input type="checkbox" class="task-checkbox mt-0.5 pointer-events-none" ${checked ? 'checked' : ''} />
+            <div class="flex-1 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="font-display text-sm sm:text-base font-bold ${checked ? 'line-through text-ink-600' : 'text-ink-900'}">
+                  ${escapeHTML(step.title)}
+                </h4>
+                <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded-full bg-gold-100 text-gold-600 border border-gold-300">
+                  ${escapeHTML(step.time)}
+                </span>
+              </div>
+              <p class="text-sm text-ink-700 leading-relaxed">${escapeHTML(step.script)}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function copyDemoScript() {
+      const lines = [
+        'FIQIHER JOURNEY — SKRIP ALUR DEMO LIVE APLIKASI FIQIHER (5 MENIT)',
+        '==================================================================\n'
+      ];
+      DEMO_STEPS.forEach(s => {
+        lines.push(`${s.title} (${s.time})`);
+        lines.push(`Poin Demo: ${s.script}\n`);
+      });
+
+      const temp = document.createElement('textarea');
+      temp.value = lines.join('\n');
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('Skrip alur demo 5 menit berhasil disalin!');
+      } catch (e) {
+        showToast('Gagal menyalin skrip.', 'info');
+      }
+      temp.remove();
+    }
+
+    // =========================================================
+    // BACKUP & RESTORE DATA JSON
+    // =========================================================
+    function backupDataJSON() {
+      const payload = JSON.stringify(appState, null, 2);
+      const blob = new Blob([payload], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Fiqiher_Journey_Backup_${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('File Backup Fiqiher Journey (.json) berhasil diunduh!');
+    }
+
+    function restoreDataJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && Array.isArray(parsed.months)) {
+            appState = { ...appState, ...parsed };
+            saveState();
+            updateOverallUI();
+            initAlarmUI();
+            switchTab(appState.activeTab || 'roadmap');
+            showToast('Data cadangan (.json) berhasil dipulihkan!');
+          } else {
+            showToast('Format file JSON tidak sesuai.', 'info');
+          }
+        } catch (err) {
+          showToast('Gagal membaca file JSON.', 'info');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    // Export Report Modal
+    function openExportModal() {
+      const stats = getStats();
+      const nowStr = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+
+      let lines = [];
+      lines.push('FIQIHER JOURNEY — LAPORAN PROGRES SKRIPSI (TARGET LULUS MEI)');
+      lines.push('Judul: Pengembangan Aplikasi Web Fiqiher Berbasis Gamifikasi sebagai Media Pembelajaran Fiqih Haid, Nifas, dan Istihadhah Menurut Madzhab Syafi’i bagi Mahasiswa PAI');
+      lines.push('Metode: R&D Model ADDIE');
+      lines.push(`Tanggal Laporan: ${nowStr}`);
+      lines.push(`Progres Keseluruhan: ${stats.overallPercent}% (${stats.completedTasks}/${stats.totalTasks} tugas selesai)`);
+      lines.push('==================================================\n');
+
+      appState.months.forEach((m, idx) => {
+        const mStat = stats.monthStats[idx];
+        lines.push(`[${m.name.toUpperCase()} - ${m.addiePhase}] (${mStat.percent}%)`);
+        m.weeks.forEach(w => {
+          w.tasks.forEach(t => {
+            const mark = t.completed ? '[✓]' : '[ ]';
+            lines.push(`  ${mark} ${t.text}`);
+            if (t.note && t.note.trim()) {
+              lines.push(`      Catatan: ${t.note.trim()}`);
+            }
+          });
+        });
+        lines.push('');
+      });
+
+      document.getElementById('export-textarea').value = lines.join('\n');
+      openModal('export-modal');
+    }
+
+    function copyExportText() {
+      const textarea = document.getElementById('export-textarea');
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('Ringkasan laporan Fiqiher Journey berhasil disalin!');
+      } catch (err) {
+        showToast('Silakan salin teks secara manual.', 'info');
+      }
+    }
+
+    function downloadExportTxt() {
+      const text = document.getElementById('export-textarea').value;
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Fiqiher_Journey_Laporan_${new Date().toISOString().split('T')[0]}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('File laporan (.txt) berhasil diunduh!');
+    }
+
+    // Reset Modal
+    function openResetModal() {
+      openModal('reset-modal');
+    }
+
+    function confirmResetData() {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem('fiqiher_thesis_tracker_v2');
+      localStorage.removeItem('fiqiher_thesis_tracker_v1');
+      resetDefaultsInMemory();
+      saveState();
+
+      updateOverallUI();
+      initAlarmUI();
+      renderRoadmap();
+      renderChecklist();
+      renderSprints();
+      renderCalculator();
+      renderBimbingan();
+      renderVault();
+      closeModal('reset-modal');
+      showToast('Data progres Fiqiher Journey dikembalikan ke awal.');
+    }
+
+    // Generic Modal Helpers
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      }
+      lucide.createIcons();
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+    }
+
+    function escapeHTML(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      initPWAMetadata();
+      loadState();
+      updateSmartFocusBanner();
+      initAlarmUI();
+      updateCountdown();
+      setInterval(() => {
+        updateCountdown();
+        checkDailyAlarmTick();
+      }, 1000);
+
+      updateOverallUI();
+      checkInitialWidgetMode();
+      if (!isWidgetMode) {
+        switchTab(appState.activeTab || 'roadmap');
+      }
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
